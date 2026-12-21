@@ -6,6 +6,7 @@
     --lav: #E2D8EE;
     --cream: #F0DCC4;
     --gold: #B0664A;
+    --head: #3A2A22;
     --gold-deep: #8E4A33;
     --gold-deep: #7E5F35;
     --ink: #2B2320;
@@ -243,3 +244,6 @@ body {
   .tools.will-in .tool, .tools .tool { opacity: 1; transform: none; transition: none; }
   .track, .track:hover, .track:focus-visible { transform: none; transition: none; }
 }
+
+/* headings sit in a deep warm brown, one step off the ink */
+.name, .h2, .make-title, .step-title, .track-title, .project-title, .contact h2 { color: var(--head); }
