@@ -8,11 +8,13 @@
 <meta property="og:title" content="Bassant Sayed" />
 <meta property="og:description" content="I write and direct short videos made with AI tools, and design interfaces that stay quiet and clear." />
 <meta property="og:image" content="assets/preview.png" />
-<meta name="theme-color" content="#EDDFCF" />
+<meta name="theme-color" content="#F1E9E0" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet" />
 <script>document.documentElement.className += " hero-anim";</script>
+<link rel="icon" type="image/png" href="assets/penguin-tab-icon.png" />
+<link rel="apple-touch-icon" href="assets/penguin-tab-icon.png" />
 <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -35,6 +37,13 @@
               <img class="portrait-img" src="assets/portrait.png" width="1117" height="1472" alt="Illustration of Bassant in a cream hijab, a knitted scarf and a teal jacket" />
             </button>
           </div>
+          <div class="voice" id="voiceBar" data-src="assets/voice-intro.mp3">
+            <button type="button" class="voice-play" aria-label="Play a nine second voice note from Bassant">
+              <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M9 6.5v11l9-5.5z"/></svg>
+            </button>
+            <span class="voice-wave" aria-hidden="true"><i style="--h:5"></i><i style="--h:9"></i><i style="--h:13"></i><i style="--h:7"></i><i style="--h:11"></i><i style="--h:15"></i><i style="--h:8"></i><i style="--h:12"></i><i style="--h:6"></i><i style="--h:10"></i><i style="--h:14"></i><i style="--h:7"></i><i style="--h:9"></i><i style="--h:5"></i></span>
+            <span class="voice-time">0:09</span>
+          </div>
           <span class="note" id="portraitNote" role="status" aria-live="polite"></span>
           <span class="hover-note" aria-hidden="true">She built this page. I just live here.</span>
         </div>
@@ -43,6 +52,12 @@
 
     <figure class="film reveal">
       <div class="film-media">
+        <span class="penguin-hold" aria-hidden="true">
+            <img class="penguin-frame is-on" src="assets/penguin-rest.png" width="256" height="512" alt="" aria-hidden="true" />
+            <img class="penguin-frame" src="assets/penguin-frame-2.png" width="256" height="512" alt="" aria-hidden="true" />
+            <img class="penguin-frame" src="assets/penguin-frame-3.png" width="256" height="512" alt="" aria-hidden="true" />
+            <img class="penguin-frame" src="assets/penguin-frame-4.png" width="256" height="512" alt="" aria-hidden="true" />
+          </span>
         <div class="film-frame">
           <video id="reel" src="assets/showreel.mp4" poster="assets/poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Showreel: three short clips side by side, playing muted on a loop"></video>
           <button type="button" class="film-sound" id="soundBtn" aria-pressed="false" aria-label="Unmute the showreel">
