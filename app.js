@@ -111,6 +111,37 @@
     }
 
 
+
+    /* video track: play a piece in place */
+    var pieces = document.querySelectorAll('.thumb[data-video]');
+    for (var p = 0; p < pieces.length; p++) {
+        (function (thumb) {
+            var btn = thumb.querySelector('.thumb-play');
+            if (!btn) return;
+            btn.addEventListener('click', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                if (thumb.querySelector('.thumb-video')) return;
+                var v = document.createElement('video');
+                v.className = 'thumb-video';
+                v.src = thumb.getAttribute('data-video');
+                v.poster = thumb.querySelector('.thumb-img') ? thumb.querySelector('.thumb-img').getAttribute('src') : '';
+                v.controls = true;
+                v.playsInline = true;
+                v.setAttribute('playsinline', '');
+                v.preload = 'auto';
+                thumb.appendChild(v);
+                thumb.classList.add('is-playing');
+                var play = v.play();
+                if (play && play.catch) play.catch(function () {});
+                v.addEventListener('ended', function () {
+                    v.remove();
+                    thumb.classList.remove('is-playing');
+                });
+            });
+        })(pieces[p]);
+    }
+
     /* tool names arrive one after another */
     var toolWrap = document.querySelector('.tools');
     if (toolWrap) {
