@@ -594,3 +594,106 @@ body {
 .cs-cta-btn:focus-visible { outline: 2px solid #A94E26; outline-offset: 3px; }
 .cs-cta-note { font-size: 12.5px; line-height: 1.5; color: var(--ink-2); max-width: 26em; }
 @media (prefers-reduced-motion: reduce) { .cs-cta-btn { transition: none; } .cs-cta-btn:hover { transform: none; } }
+
+/* ============================================================
+   SIWAR case study. Same shell as MOUNA (.cs), scoped to .sw
+   for the shop's own gold, its own blocks and its one motion.
+   ============================================================ */
+
+.sw { --sw-gold: #B08A4F; --sw-paper: #F6F3EE; --sw-ink: #1C1A17; --sw-grey: #6E675E; }
+.sw .ar { font-family: var(--arabic); font-size: 1.02em; line-height: 1.9; letter-spacing: 0; }
+.sw .mono { font-variant-numeric: tabular-nums; letter-spacing: 0.06em; }
+.sw .cs-cap .n { color: #9A7A44; }
+.sw .cs-title .cs-title-ar { color: var(--ink-2); }
+
+/* the frame every screen sits in, and its one motion */
+.sw-frame { display: block; border-radius: 14px; overflow: hidden; background: var(--sw-paper); border: 1px solid rgba(43, 35, 32, 0.1); box-shadow: 0 1px 2px rgba(43, 35, 32, 0.05), 0 12px 26px rgba(74, 48, 30, 0.09); }
+.sw-frame img { display: block; width: 100%; height: auto; transition: transform 900ms cubic-bezier(0.22, 0.7, 0.2, 1); will-change: transform; }
+@media (hover: hover) { .sw-shot:hover .sw-frame img { transform: scale(1.035); } }
+.sw-shot:active .sw-frame img { transform: scale(1.035); }
+@media (prefers-reduced-motion: reduce) { .sw-frame img, .sw-shot:active .sw-frame img { transition: none; transform: none; } }
+
+/* the flow, as a line of steps */
+.sw-flow { display: flex; flex-direction: column; gap: 12px; padding: 18px 18px 16px; border-radius: 18px; background: rgba(176, 138, 79, 0.06); border: 1px solid rgba(176, 138, 79, 0.2); }
+.sw-flow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.sw-flow-row.is-branch { padding-top: 10px; border-top: 1px dashed rgba(43, 35, 32, 0.12); }
+.sw-flow-label { flex: 0 0 auto; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); margin-right: 4px; }
+.sw-step { display: inline-flex; align-items: baseline; gap: 7px; padding: 7px 12px; border-radius: 999px; background: #FBF7F1; border: 1px solid rgba(43, 35, 32, 0.1); font-size: 12.5px; color: var(--ink); }
+.sw-step i { font-style: normal; font-size: 9.5px; letter-spacing: 0.1em; color: #9A7A44; }
+.sw-flow .cs-chip i { color: #9A7A44; }
+
+/* the board keeps the same shape as MOUNA's, on a 4:3 window */
+.sw-board .cs-cell-btn .sw-frame { border-radius: 12px; }
+.sw-board .cs-cell-name { font-size: 10px; line-height: 1.45; }
+.sw-cell-name b { display: block; }
+.sw-board .is-todo { justify-content: flex-start; }
+.sw-todo { display: grid; place-items: center; aspect-ratio: 4 / 3; width: 100%; border-radius: 12px; border: 1px dashed rgba(154, 122, 68, 0.55); background: rgba(176, 138, 79, 0.05); color: #9A7A44; font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+.sw-note { margin: 0; padding-top: 4px; font-size: 11.5px; line-height: 1.7; color: var(--ink-2); max-width: 62em; }
+
+/* the arithmetic */
+.sw-table { display: flex; flex-direction: column; margin: 4px 0 0; border-top: 1px solid var(--hair); }
+.sw-tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--hair); font-size: 14px; line-height: 1.5; color: var(--ink); }
+.sw-tr span:last-child { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; white-space: nowrap; color: var(--ink); }
+.sw-tr.is-sum { background: rgba(176, 138, 79, 0.06); padding-left: 10px; padding-right: 10px; }
+.sw-tr.is-sum span:last-child { font-weight: 500; color: var(--sw-ink); }
+
+/* the review: before and after, side by side */
+.sw-catches { display: flex; flex-direction: column; gap: 30px; margin: 34px 0 0; }
+.sw-catch { display: flex; flex-direction: column; gap: 14px; padding: 24px 22px 22px; border-radius: 20px; background: rgba(251, 247, 241, 0.78); border: 1px solid rgba(43, 35, 32, 0.08); }
+.sw-catch-head { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; }
+.sw-catch-num { font-family: var(--display); font-size: 22px; line-height: 1.1; color: var(--sw-gold); }
+.sw-catch h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 21px; line-height: 1.25; color: var(--head); text-wrap: balance; }
+.sw-ba { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border-radius: 14px; background: #FBF7F1; border: 1px solid rgba(43, 35, 32, 0.07); }
+.sw-ba-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; font-size: 12.5px; line-height: 1.7; color: var(--ink); }
+.sw-ba-label { flex: 0 0 56px; font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-2); }
+.sw-ba-chip { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #FFFDF9; border: 1px solid rgba(43, 35, 32, 0.12); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.sw-ba-chip.is-wrong { border-style: dashed; border-color: rgba(169, 78, 38, 0.45); color: #8E4A33; background: rgba(169, 78, 38, 0.05); text-decoration: line-through; text-decoration-thickness: 1px; }
+.sw-catch-note { margin: 0; font-size: 14px; line-height: 24px; color: var(--ink); }
+.sw-catch .sw-frame { max-width: 620px; }
+.sw-gallery-frame { max-width: 260px !important; }
+
+/* contrast, measured */
+.sw-contrast { display: flex; flex-direction: column; gap: 0; padding: 20px 20px 16px; border-radius: 18px; background: var(--sw-paper); border: 1px solid rgba(43, 35, 32, 0.1); }
+.sw-contrast-title { margin: 0 0 8px; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-2); }
+.sw-contrast-row { display: grid; grid-template-columns: 96px 58px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 0; border-top: 1px solid rgba(43, 35, 32, 0.1); }
+.sw-contrast-sample { font-size: 15px; }
+.sw-contrast-num { font-variant-numeric: tabular-nums; font-size: 12.5px; color: var(--ink); }
+.sw-contrast-num.is-fail { color: #8E4A33; }
+.sw-contrast-use { font-size: 12px; line-height: 1.6; color: var(--ink-2); }
+.sw-contrast-foot { margin: 12px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--ink-2); }
+
+/* four swatches, not six */
+.sw-swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sw-swatches li { height: 118px; }
+
+/* the phone column */
+.sw-mobile .cs-fig { max-width: 260px; }
+
+/* lightbox for wide pages */
+.sw-lightbox { width: min(920px, 94vw); }
+.sw-lightbox-hold { border-radius: 14px; overflow: auto; max-height: 80vh; background: var(--sw-paper); }
+.sw-lightbox-hold img { display: block; width: 100%; height: auto; }
+
+@media (min-width: 620px) {
+  .sw-swatches { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 760px) {
+  .sw-catch { padding: 26px 26px 24px; }
+}
+@media (max-width: 620px) {
+  .sw-flow { padding: 14px 12px; }
+  .sw-ba-label { flex: 0 0 100%; }
+  .sw-contrast-row { grid-template-columns: 82px 50px minmax(0, 1fr); gap: 8px; }
+  .sw-catch { padding: 18px 16px 16px; }
+  .sw-catch-head { grid-template-columns: 30px minmax(0, 1fr); gap: 9px; }
+  .sw-tr { font-size: 13px; }
+}
+
+/* short Arabic runs that must not break across lines */
+.sw .ar.is-tight { white-space: nowrap; }
+
+/* the second project card, tinted warm so it sits beside MOUNA rather than behind it */
+.cs-card.is-shop { background: linear-gradient(158deg, #F8F2E7 0%, #E9DCC6 100%); }
+.cs-card.is-shop .cs-card-kicker { color: #8A6E3E; }
+.sw .ar.is-tight { display: inline-block; white-space: nowrap; }

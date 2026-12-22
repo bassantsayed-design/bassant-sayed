@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SIWAR · a shop for a brand that sold in DMs · Bassant Sayed</title>
+<meta name="description" content="Case study: SIWAR, an Arabic-first shop for a small Egyptian accessories brand. Sixteen screens, the states nobody draws, the arithmetic that has to hold, and thirty-two faults found and fixed." />
+<meta property="og:title" content="SIWAR · case study by Bassant Sayed" />
+<meta property="og:description" content="A shop for a small Egyptian accessories brand: a stranger arrives, trusts the hands that made the piece, and pays." />
+<meta property="og:image" content="https://bassantsayed-design.github.io/bassant-sayed/assets/siwar/cover.webp" />
+<meta name="theme-color" content="#F1E9E0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/png" href="../assets/penguin-tab-icon.png" />
+<link rel="apple-touch-icon" href="../assets/penguin-tab-icon.png" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<div class="page">
+  <main class="wrap cs sw">
+
+    <a class="back" href="../ui.html"><span aria-hidden="true">←</span> Back to UI/UX</a>
+
+    <header class="cs-head">
+      <p class="cs-kicker">Case study · SIWAR · 2026</p>
+      <h1 class="cs-title">SIWAR<span class="cs-title-ar" lang="ar" dir="rtl">سِوار</span></h1>
+      <p class="cs-promise">A shop for a small Egyptian brand that sold through Instagram messages. A stranger arrives, sees the piece, trusts the hands that made it, and pays. <em>Not a catalogue: a counter.</em></p>
+
+      <dl class="cs-meta">
+        <div>
+          <dt>Role</dt>
+          <dd>UI/UX design, Arabic copy, screen review</dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>Responsive web shop · 1080 and 390</dd>
+        </div>
+        <div>
+          <dt>Screens</dt>
+          <dd>Sixteen drawn · twelve in the flow, four states</dd>
+        </div>
+      </dl>
+    </header>
+
+    <figure class="cs-hero-shot sw-shot">
+      <img src="../assets/siwar/hero.webp" width="2400" height="1010" alt="Three SIWAR pages side by side on paper: the home with one large photograph and the brand line, the product page for the amber pendant at 610 EGP, and the shop grid of eight pieces with their prices." />
+      <figcaption class="cs-cap"><span class="n">01 · 03 · 02</span> · The home, the piece, the shop. One photograph carries the first impression, the price sits at the same weight as the name, and the grid shows eight pieces with sold out visible without reading.</figcaption>
+    </figure>
+
+    <section class="group">
+      <div>
+        <p class="label">The premise</p>
+        <h2 class="h2">Instagram is a shop until someone has to pay</h2>
+      </div>
+      <div class="cs-blocks">
+        <p>The brand is one person in Tanta making gold-plated brass, freshwater pearl and stone pieces by hand, in small batches, and selling them through Instagram messages. That works for people who already know her. It fails the person who has never heard of her: she cannot see the piece properly, cannot tell whether the shop is real, and cannot pay without a conversation.</p>
+        <p>So the shop has three jobs, in that order: let a stranger see the piece, let her believe who made it, and let her pay without asking anyone anything. Every screen in the deck is judged against those three, which is why the product page carries the weight it does and why the footer is not decoration.</p>
+        <p>The brand line was already there and it is the right one: <span class="ar" lang="ar" dir="rtl">إكسسوارات بتتعمل بالإيد، قطعة ورا قطعة.</span> Handmade, one piece after another, in small batches. The shop only had to stop contradicting it.</p>
+      </div>
+    </section>
+
+    <section class="group">
+      <div>
+        <p class="label">The flow</p>
+        <h2 class="h2">Sixteen screens, in the order a stranger meets them</h2>
+      </div>
+      <div class="cs-blocks">
+        <p>Twelve screens carry the buying: home, shop, piece, cart, checkout, card, placed, tracked. Four more are the moments a shop is actually made of and a deck usually skips: the piece that has just sold out, the empty cart, the payment the bank refuses, the search that finds nothing. Below is the flow, then every screen with the one job it has.</p>
+      </div>
+
+      <div class="sw-flow" role="img" aria-label="The buying flow: home, shop, product, cart, checkout, card, order placed, order tracked. Four states branch off it: sold out, empty cart, payment refused, search with no results.">
+        <div class="sw-flow-row">
+          <span class="sw-step"><i>01</i> Home</span><span class="cs-arrow">→</span>
+          <span class="sw-step"><i>02</i> Shop</span><span class="cs-arrow">→</span>
+          <span class="sw-step"><i>03</i> Piece</span><span class="cs-arrow">→</span>
+          <span class="sw-step"><i>05</i> Cart</span><span class="cs-arrow">→</span>
+          <span class="sw-step"><i>07</i> Checkout</span><span class="cs-arrow">→</span>
+          <span class="sw-step"><i>08</i> Card</span><span class="cs-arrow">→</span>
+          <span class="sw-step"><i>10</i> Placed</span><span class="cs-arrow">→</span>
+          <span class="sw-step"><i>11</i> Tracked</span>
+        </div>
+        <div class="sw-flow-row is-branch">
+          <span class="sw-flow-label">Off the flow</span>
+          <span class="cs-chip"><i>04</i> sold out</span>
+          <span class="cs-chip"><i>06</i> empty cart</span>
+          <span class="cs-chip"><i>09</i> refused</span>
+          <span class="cs-chip"><i>13</i> processing</span>
+          <span class="cs-chip"><i>14</i> InstaPay</span>
+          <span class="cs-chip"><i>15</i> no results</span>
+        </div>
+      </div>
+
+      <nav aria-label="Jump to a screen">
+        <ul class="cs-jump">
+          <li><a href="#s01">01</a></li><li><a href="#s02">02</a></li><li><a href="#s03">03</a></li><li><a href="#s04">04</a></li><li><a href="#s05">05</a></li>
+          <li><a href="#s06">06</a></li><li><a href="#s07">07</a></li><li><a href="#s08">08</a></li><li><a href="#s09">09</a></li><li><a href="#s10">10</a></li>
+          <li><a href="#s11">11</a></li><li><a href="#s12">12</a></li><li><a href="#s13">13</a></li><li><a href="#s14">14</a></li><li><a href="#s15">15</a></li>
+          <li><a href="#s16">16</a></li><li><a href="#s17">17</a></li>
+        </ul>
+      </nav>
+
+      <ul class="cs-board sw-board" id="board"></ul>
+      <p class="sw-note">Each cell is the top of the screen; open one to see the whole page. The photography in this deck is generated for the presentation and will be replaced with the brand's own; the reviews, the size guide and the return terms are marked as placeholders in the deck and carry that label on the screens.</p>
+    </section>
+
+    <section class="group">
+      <div>
+        <p class="label">The states</p>
+        <h2 class="h2">The screens nobody draws</h2>
+      </div>
+      <div class="cs-blocks">
+        <p>A shop is not the happy path with four branches bolted on. Most of what a person actually meets is the piece that has gone, the cart she emptied, the card that did not work. Each of these is a full screen with a way out of it, drawn at the same weight as the screen it interrupts.</p>
+      </div>
+
+      <div class="cs-duo">
+        <figure class="cs-fig">
+          <div class="sw-frame sw-shot"><img src="../assets/siwar/soldout.webp" width="1500" height="2257" alt="The product page for عقد جمر after it sold out: the piece still photographed, the buy button gone, a field to leave an email, and a note that it was the last one." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">04</span> · <b>Same page, sold out.</b> The piece keeps its photograph, the price and the button do not. An email field replaces the buy, and it says why: this was the last one, and small batches mean it may come back.</figcaption>
+        </figure>
+        <figure class="cs-fig">
+          <div class="sw-frame sw-shot"><img src="../assets/siwar/cartEmpty.webp" width="1500" height="1906" alt="The empty cart: the brand mark, a quiet line saying the cart is empty, one button back to the shop, and four pieces underneath it." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">06</span> · <b>The empty cart.</b> One quiet sentence, one button back to the shop, and four pieces underneath so the screen is not a dead end. No illustration, no apology.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-split">
+        <figure class="cs-fig">
+          <div class="sw-frame sw-shot"><img src="../assets/siwar/failed.webp" width="1500" height="1578" alt="The payment refused screen: a banner naming order SIW-1042 and saying the bank refused, the card number cleared, the name kept, and three other ways to pay." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">09</span> · <b>The bank says no.</b> The order number is on the banner so she knows nothing was lost, the card number is cleared, her name stays, and the cursor is back in the number field. Three other ways to pay sit under the button.</figcaption>
+        </figure>
+        <figure class="cs-fig">
+          <div class="sw-frame"><img src="../assets/siwar/d-failed.webp" width="860" height="380" alt="A detail of the refusal banner: the bank refused, no amount was taken, and order SIW-1042 is saved." loading="lazy" /></div>
+          <figcaption class="cs-cap"><b>The sentence that does the work:</b> the bank refused, nothing was taken from the card, and the order is saved under its number. Then two ways forward.</figcaption>
+        </figure>
+      </div>
+
+      <div class="cs-trio">
+        <figure class="cs-fig">
+          <div class="sw-frame sw-shot"><img src="../assets/siwar/processing.webp" width="1500" height="1279" alt="The processing screen: a spinner, the line saying the payment is being confirmed, the order summary and a promise to say what happened if it takes more than thirty seconds." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">13</span> · <b>The wait.</b> Between paying and knowing, the screen holds the order summary and promises to say what happened if it takes more than thirty seconds.</figcaption>
+        </figure>
+        <figure class="cs-fig">
+          <div class="sw-frame sw-shot"><img src="../assets/siwar/instapay.webp" width="1500" height="1534" alt="The InstaPay screen: the transfer details, the amount, and the state that says the transfer is being checked." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">14</span> · <b>The transfer.</b> InstaPay does not answer instantly, so the screen says the transfer is being checked rather than pretending it is done.</figcaption>
+        </figure>
+        <figure class="cs-fig">
+          <div class="sw-frame sw-shot"><img src="../assets/siwar/searchEmpty.webp" width="1500" height="1870" alt="A search for خاتم that returns nothing: a short line, and four pieces offered instead of a dead end." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">15</span> · <b>Nothing found.</b> She searched for a ring, which the shop does not make. The answer is four pieces it does make, not an empty page.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="group">
+      <div>
+        <p class="label">The arithmetic</p>
+        <h2 class="h2">The same five numbers, on four screens</h2>
+      </div>
+      <div class="cs-blocks">
+        <p>A shop's arithmetic is a promise repeated in public. The free-shipping line on the home strip, the delivery line under the buy button, the summary in the cart and the total above the card fields all have to be the same numbers, or a customer finds the difference at the worst moment. These are the numbers this shop runs on, all of them EGP:</p>
+      </div>
+
+      <div class="sw-table" role="table" aria-label="The shop's prices and totals">
+        <div class="sw-tr" role="row"><span role="cell">The goods · pendant 610 + hoops 540</span><span role="cell">1,150</span></div>
+        <div class="sw-tr" role="row"><span role="cell">Shipping · Tanta and Gharbia · 4–6 working days</span><span role="cell">60</span></div>
+        <div class="sw-tr is-sum" role="row"><span role="cell">Total in Tanta</span><span role="cell">1,210</span></div>
+        <div class="sw-tr" role="row"><span role="cell">Shipping · every other governorate</span><span role="cell">75</span></div>
+        <div class="sw-tr is-sum" role="row"><span role="cell">Total elsewhere</span><span role="cell">1,225</span></div>
+        <div class="sw-tr" role="row"><span role="cell">Free shipping from</span><span role="cell">1,550</span></div>
+        <div class="sw-tr" role="row"><span role="cell">Left to free shipping on this cart</span><span role="cell">340</span></div>
+        <div class="sw-tr" role="row"><span role="cell">Cash on delivery</span><span role="cell">+20</span></div>
+        <div class="sw-tr is-sum" role="row"><span role="cell">Total, paid at the door</span><span role="cell">1,230</span></div>
+      </div>
+
+      <div class="cs-blocks">
+        <p>The 340 is the gap between the 1,210 she will actually pay and the 1,550 line, so the countdown keeps moving when shipping is added and stops the moment the goods alone would have stopped it. The shipping fee changes with the governorate and never with the screen: 60 in Tanta and Gharbia, 75 everywhere else, both at 4–6 working days, and the same line says which one applies before she reaches the checkout.</p>
+      </div>
+
+      <div class="cs-split">
+        <figure class="cs-fig">
+          <div class="sw-frame"><img src="../assets/siwar/d-cartbar.webp" width="800" height="390" alt="The cart summary: subtotal 1,150, shipping to Tanta and Gharbia 60, total 1,210, and the line saying 340 is left to free shipping from 1,550, with its progress bar." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">05</span> · <b>The cart.</b> Subtotal, shipping and total stacked in one column, and the free-shipping line reading the same 1,550 as the home strip.</figcaption>
+        </figure>
+        <figure class="cs-fig">
+          <div class="sw-frame"><img src="../assets/siwar/d-ship.webp" width="1120" height="250" alt="The shipping options at checkout: delivery to the address at 60 EGP in 4 to 6 working days, or pickup from the workshop in Tanta for free, with a note that other governorates are 75." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">07</span> · <b>The choice.</b> Delivery at 60, or collecting from the workshop in Tanta for nothing. The note under it prices the rest of the country.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="group">
+      <div>
+        <p class="label">The direction</p>
+        <h2 class="h2">Arabic, with Latin numbers living inside it</h2>
+      </div>
+      <div class="cs-blocks">
+        <p>The shop is Arabic and right to left. Prices, phone numbers and the order number are Latin strings sitting inside Arabic sentences, and the browser decides how to lay them out unless someone decides first. A price survives on its own because it is a number and a currency: <span class="ar is-tight" lang="ar" dir="rtl">610 ج.م</span>. An order number survives because it has no spaces: <b>SIW-1042</b>. A phone number does not, because it has spaces and a leading zero.</p>
+        <p>The checkout field rendered <span class="mono">5678 1234 010</span> before it was fixed. To an Egyptian that is not a phone number, it is a phone number read backwards in three pieces. The fix is not a font or a space: the number is isolated as its own left-to-right run, so the digits keep their order while the sentence around them stays Arabic. Every field that holds a number the customer will read back aloud gets the same treatment.</p>
+      </div>
+
+      <div class="cs-split">
+        <figure class="cs-fig">
+          <div class="sw-frame"><img src="../assets/siwar/d-phone.webp" width="880" height="150" alt="The contact block at checkout: the mobile field reading 010 1234 5678 in its own left-to-right run, next to the name field in Arabic." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">07</span> · <b>The phone field.</b> 010 1234 5678, in order, inside an Arabic form. The name beside it stays Arabic, as she typed it.</figcaption>
+        </figure>
+        <figure class="cs-fig">
+          <div class="sw-frame sw-shot"><img src="../assets/siwar/checkout.webp" width="1500" height="2245" alt="The checkout page in Arabic: contact details, the address in Gharbia with Tanta as the city, shipping options priced by governorate, and four ways to pay." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">07</span> · <b>The whole checkout.</b> Contact, address, shipping, payment, in that order, with the summary held on the right the whole way down.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="group" id="review">
+      <div>
+        <p class="label">The review</p>
+        <h2 class="h2">Thirty-two faults, and every one of them fixed</h2>
+      </div>
+      <div class="cs-blocks">
+        <p>Before the deck went any further I asked for it to be read the way a senior designer reads a junior's file: not for taste, for what is wrong. The review came back with thirty-two numbered faults, ordered by what would hurt first, and I asked for all of them to be fixed rather than the ones I liked. It was done with an AI assistant doing the reading; the direction and the calls were mine. This is not an agency process and it is not a client brief, and I would rather show the list than the polish.</p>
+        <p>Three of them are worth looking at closely, because each one is a small thing that would have cost the shop a customer.</p>
+      </div>
+
+      <div class="sw-catches">
+        <article class="sw-catch">
+          <div class="sw-catch-head">
+            <span class="sw-catch-num">01</span>
+            <h3>Three different free-shipping numbers on one shop</h3>
+          </div>
+          <div class="sw-ba">
+            <p class="sw-ba-row"><span class="sw-ba-label">Before</span> <span class="sw-ba-chip is-wrong">1,500</span> on the home strip <span class="sw-ba-chip is-wrong">1,500</span> on the product page <span class="sw-ba-chip is-wrong">350 left</span> in the cart</p>
+            <p class="sw-ba-row"><span class="sw-ba-label">After</span> <span class="sw-ba-chip">1,550</span> everywhere, and <span class="sw-ba-chip">340 left</span> on a 1,210 total</p>
+          </div>
+          <p class="sw-catch-note">Three numbers that each looked reasonable alone, on four screens a customer reads in sequence. The threshold is one number and it now appears once, in the same words, wherever shipping is mentioned.</p>
+          <div class="sw-frame"><img src="../assets/siwar/d-cartbar.webp" width="800" height="390" alt="The cart after the fix: 340 left to free shipping from 1,550, matching the home strip." loading="lazy" /></div>
+        </article>
+
+        <article class="sw-catch">
+          <div class="sw-catch-head">
+            <span class="sw-catch-num">02</span>
+            <h3>A Cairo shipping fee on a Gharbia address</h3>
+          </div>
+          <div class="sw-ba">
+            <p class="sw-ba-row"><span class="sw-ba-label">Before</span> the fee was labelled <span class="sw-ba-chip is-wrong">القاهرة والجيزة</span> and fixed at 60, while the governorate was <span class="sw-ba-chip is-wrong">الغربية</span> and the city was a Cairo district</p>
+            <p class="sw-ba-row"><span class="sw-ba-label">After</span> <span class="sw-ba-chip">طنطا، الغربية</span> and the fee priced by governorate: <span class="sw-ba-chip">60</span> Tanta and Gharbia, <span class="sw-ba-chip">75</span> everywhere else</p>
+          </div>
+          <p class="sw-catch-note">The example address had been written for a different city than the fee beside it. Fixing the number was not enough: the fee had to become a rule about governorates, which is also what makes the shop honest outside Tanta.</p>
+          <div class="sw-frame"><img src="../assets/siwar/d-ship.webp" width="1120" height="250" alt="The shipping options after the fix: 60 EGP to the address in 4 to 6 working days, free pickup in Tanta, and 75 for other governorates." loading="lazy" /></div>
+        </article>
+
+        <article class="sw-catch">
+          <div class="sw-catch-head">
+            <span class="sw-catch-num">03</span>
+            <h3>Another product's photographs inside one product's gallery</h3>
+          </div>
+          <div class="sw-ba">
+            <p class="sw-ba-row"><span class="sw-ba-label">Before</span> the gallery under <span class="sw-ba-chip is-wrong">عقد قطرة</span> opened on a braided bracelet and a still life with hoops, and the pendant came third</p>
+            <p class="sw-ba-row"><span class="sw-ba-label">After</span> <span class="sw-ba-chip">three photographs of the same pendant</span>: front, detail, worn</p>
+          </div>
+          <p class="sw-catch-note">In a shop where every piece is one of a few, the gallery is the evidence. Two of the three pictures were of things the customer was not buying.</p>
+          <div class="sw-frame sw-gallery-frame"><img src="../assets/siwar/d-gallery.webp" width="214" height="440" alt="The product gallery after the fix: three thumbnails of the same amber pendant, front, detail and worn." loading="lazy" /></div>
+        </article>
+      </div>
+
+      <div class="cs-blocks">
+        <p>The other twenty-nine were smaller and no less real: a courier called <span class="ar is-tight" lang="ar" dir="rtl">المتدرب</span> where it should say <span class="ar is-tight" lang="ar" dir="rtl">المندوب</span>; a summary button that read <span class="ar is-tight" lang="ar" dir="rtl">كشف الدفع</span>; a cart line saying shipping would be calculated in the next step, on a screen that had already calculated it; a header with one policy link and a footer that split it into two with different names; a quantity stepper with no cap on a piece that is one of a few; a confirmation button that stayed black and ready while the email field was empty. They are the kind of thing that never shows up in a screenshot and always shows up in use.</p>
+      </div>
+    </section>
+
+    <section class="group">
+      <div>
+        <p class="label">The craft</p>
+        <h2 class="h2">Gold is a colour, not a text colour</h2>
+      </div>
+
+      <div class="cs-blocks">
+        <p>Paper, ink, one soft gold, one warm grey. The gold does the brand's work: rules, marks, the small line that says a piece is nearly gone. It never carries a sentence, because on this paper it cannot. Contrast was measured against the paper as drawn rather than judged by eye, and the measurements decided where each colour is allowed.</p>
+      </div>
+
+      <div>
+        <p class="label" style="margin-bottom:10px">Palette</p>
+        <ul class="cs-swatches sw-swatches">
+          <li><i style="background:#F6F3EE"></i><span><b>Paper</b>#F6F3EE</span></li>
+          <li><i style="background:#1C1A17"></i><span><b>Ink</b>#1C1A17</span></li>
+          <li><i style="background:#B08A4F"></i><span><b>Soft gold</b>#B08A4F</span></li>
+          <li><i style="background:#6E675E"></i><span><b>Warm grey</b>#6E675E</span></li>
+        </ul>
+      </div>
+
+      <div class="sw-contrast">
+        <p class="sw-contrast-title">Measured on #F6F3EE</p>
+        <div class="sw-contrast-row"><span class="sw-contrast-sample" style="color:#B08A4F">Soft gold</span><span class="sw-contrast-num is-fail">2.9:1</span><span class="sw-contrast-use">rules, marks, the nearly-gone line. Never a sentence.</span></div>
+        <div class="sw-contrast-row"><span class="sw-contrast-sample" style="color:#6E675E">Warm grey</span><span class="sw-contrast-num">5.0:1</span><span class="sw-contrast-use">the small lines: materials, delivery, accordion labels.</span></div>
+        <div class="sw-contrast-row"><span class="sw-contrast-sample" style="color:#1C1A17">Ink</span><span class="sw-contrast-num">15.7:1</span><span class="sw-contrast-use">names and prices, at the same weight as each other.</span></div>
+        <p class="sw-contrast-foot">4.5:1 is the floor for text at these sizes. The deck as first drawn had the small gold lines at 1.6:1 and the gold price at 3.9:1; the fix moved the small text to grey and the price to near-black, and left the gold where it can be seen without being read.</p>
+      </div>
+
+      <div class="cs-specs">
+        <div><span>Display</span><span>Cormorant Garamond</span></div>
+        <div><span>Arabic display</span><span>Amiri</span></div>
+        <div><span>UI text</span><span>Inter · 300 to 500</span></div>
+        <div><span>Gold</span><span>Accents only</span></div>
+        <div><span>Tap targets</span><span>44 minimum</span></div>
+        <div><span>Card motion</span><span>Photograph only · 3.5% · 900ms</span></div>
+      </div>
+
+      <div class="cs-blocks">
+        <p>One motion, and only one: a product card lifts its photograph three and a half percent over nine tenths of a second when the pointer is on it, or a finger touches it, and the name and the price under it stay exactly where they are. The photograph moves because it is the thing being looked at; the text does not, because moving type is the fastest way to make a calm shop feel cheap. This page does the same thing to its own images, and stops entirely for anyone who has asked their system to reduce motion.</p>
+      </div>
+    </section>
+
+    <section class="group">
+      <div>
+        <p class="label">At 390</p>
+        <h2 class="h2">The same shop, in one hand</h2>
+      </div>
+      <div class="cs-blocks">
+        <p>The phone layout is not the desktop one shrunk. The menu becomes visible in the header instead of hiding behind a scroll, the cart count sits on the bag rather than floating near it, and every column that sits side by side on the desktop stacks in the order it is read. The checkout puts the summary under the fields instead of beside them, the gallery turns into a swipe, and the price stays at the size of the name.</p>
+      </div>
+      <div class="cs-trio sw-mobile">
+        <figure class="cs-fig">
+          <div class="sw-frame sw-shot"><img src="../assets/siwar/mobile1.webp" width="900" height="2700" alt="The home page at 390 wide: a menu control in the header, the brand photograph, the headline and the two buttons." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">01</span> · <b>Home at 390.</b> The menu is in the header, the cart count is on the bag.</figcaption>
+        </figure>
+        <figure class="cs-fig">
+          <div class="sw-frame sw-shot"><img src="../assets/siwar/mobile2.webp" width="900" height="2700" alt="The product page at 390 wide: the photograph, then the name and the price at the same weight, then the length and the buy button." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">03</span> · <b>The piece.</b> Photograph first, then the name and the price at the same weight, then the length and the buy.</figcaption>
+        </figure>
+        <figure class="cs-fig">
+          <div class="sw-frame sw-shot"><img src="../assets/siwar/mobile3.webp" width="900" height="2700" alt="The checkout at 390 wide: contact details, the address, shipping and payment stacked in order, with the order summary underneath." loading="lazy" /></div>
+          <figcaption class="cs-cap"><span class="n">07</span> · <b>The checkout.</b> Contact, address, shipping, payment, in the order they are read, with the summary moved underneath.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="group" id="next">
+      <div>
+        <p class="label">What I would do next</p>
+        <h2 class="h2">What this shop does not have yet</h2>
+      </div>
+
+      <div class="cs-next">
+        <article>
+          <h3>Favourites</h3>
+          <p>The shop had no way to keep a piece for later, and she caught it before I did. A heart on the card and on the product page, a <span class="ar is-tight" lang="ar" dir="rtl">المفضلة</span> screen with its own empty state, and the same slow lift on the cards. It is being drawn now and it takes the seventeenth place in the deck; the board above keeps the slot open rather than renumbering the sixteen that exist.</p>
+        </article>
+        <article>
+          <h3>Order lookup that lives anywhere</h3>
+          <p>Tracking exists, but it is reachable only from the confirmation screen, which is the one moment she is least likely to need it. A field under <span class="ar is-tight" lang="ar" dir="rtl">تواصلي</span> that takes the order number and opens the same four steps is the next screen, and it is what makes the number on the confirmation worth printing.</p>
+        </article>
+        <article>
+          <h3>The policy page the footer already promises</h3>
+          <p>Fourteen days for an exchange is on the home strip, and the conditions live in one accordion on the terms screen. Packaging, who pays the return, what counts as worn: all of it should be a page of its own with a stable address, because it is the page a customer looks for when something has gone wrong. The deck marks the current wording as a placeholder, and it stays marked until the brand's real policy replaces it.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="group">
+      <div>
+        <p class="label">Contact</p>
+        <h2 class="h2">Say hello</h2>
+      </div>
+      <div class="contact">
+        <p class="contact-kicker">Available for work</p>
+        <p class="contact-line">UI/UX design, social content and short video. I design the flow, write the words in both languages, and finish the screens myself.</p>
+        <a class="contact-email" href="mailto:Bassantsayed511@gmail.com">Bassantsayed511@gmail.com</a>
+        <p class="contact-links">
+          <a href="https://www.linkedin.com/in/bassant-sayed-9999b21bb" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://wa.me/201224946943" target="_blank" rel="noreferrer">WhatsApp</a>
+        </p>
+      </div>
+    </section>
+
+    <p class="closing">Bassant Sayed · SIWAR · 2026. Screens from the project deck, 22 December 2026. The photography is generated for the presentation and is replaced by the brand's own before launch; the reviews, the size guide and the return terms are marked placeholders in the deck.</p>
+  </main>
+</div>
+
+<dialog class="cs-lightbox sw-lightbox" id="lightbox" aria-label="Screen preview">
+  <div class="cs-lightbox-inner">
+    <div class="sw-lightbox-hold"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1500" height="1125" /></div>
+    <div class="cs-lightbox-bar">
+      <span class="cs-lightbox-name" id="lbName"></span>
+      <span class="cs-lightbox-nav">
+        <button type="button" id="lbPrev" aria-label="Previous screen">←</button>
+        <button type="button" id="lbNext" aria-label="Next screen">→</button>
+        <button type="button" id="lbClose" aria-label="Close">✕</button>
+      </span>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  'use strict';
+
+  var screens = [
+    ['home', '01', 'Home', 'الرئيسية', 'One photograph, the brand line, three ways in.'],
+    ['store', '02', 'Shop', 'المتجر', 'Eight pieces in one grid; sold out reads without reading.'],
+    ['product', '03', 'Piece', 'المنتج', 'The piece close, its length, its reviews, the last one in stock.'],
+    ['soldout', '04', 'Sold out', 'نافد', 'The same page once it is gone: an email field instead of a buy.'],
+    ['cart', '05', 'Cart', 'السلة', 'The pieces, shipping to Tanta, and 340 left to free shipping.'],
+    ['cartEmpty', '06', 'Empty cart', 'السلة الفاضية', 'A quiet line, and a way back to the shop.'],
+    ['checkout', '07', 'Checkout', 'الدفع', 'Address, phone, shipping by governorate, four ways to pay.'],
+    ['card', '08', 'Card', 'الدفع بالكارت', 'The name as she wrote it, the total above the fields.'],
+    ['failed', '09', 'Refused', 'الدفع فشل', 'The card cleared, the name kept, the cursor in the number.'],
+    ['done', '10', 'Placed', 'تم الطلب', 'The number, what was paid, when it arrives.'],
+    ['track', '11', 'Tracked', 'متابعة الطلب', 'Four steps, each with its date.'],
+    ['story', '12', 'The story', 'الحكاية', 'Who makes the pieces; Instagram opens onto them.'],
+    ['processing', '13', 'Processing', 'وقت المعالجة', 'The moment between paying and knowing.'],
+    ['instapay', '14', 'InstaPay', 'تحويل إنستاباي', 'Transfer details, and the state that says it is being checked.'],
+    ['searchEmpty', '15', 'No results', 'بحث بدون نتايج', 'A ring is not made here; four pieces that are.'],
+    ['terms', '16', 'Terms', 'الشحن والاستبدال', 'The window, the packaging, who pays the return.'],
+    ['', '17', 'Favourites', 'المفضلة', 'Being drawn now, on her call. This slot stays open.']
+  ];
+
+  var board = document.getElementById('board');
+  var dialog = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbName = document.getElementById('lbName');
+  var current = 0;
+  var lastFocus = null;
+
+  if (board) {
+    screens.forEach(function (s, i) {
+      var li = document.createElement('li');
+      li.className = 'cs-cell';
+      li.id = 's' + s[1];
+      if (!s[0]) {
+        li.className += ' is-todo';
+        var box = document.createElement('span');
+        box.className = 'sw-todo';
+        box.textContent = 'Being drawn';
+        li.appendChild(box);
+        var nm0 = document.createElement('span');
+        nm0.className = 'cs-cell-name';
+        var b0 = document.createElement('b');
+        b0.textContent = s[1];
+        nm0.appendChild(b0);
+        nm0.appendChild(document.createTextNode(s[2] + ' · ' + s[3]));
+        li.appendChild(nm0);
+        board.appendChild(li);
+        return;
+      }
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cs-cell-btn';
+      btn.setAttribute('aria-label', 'Open screen ' + s[1] + ', ' + s[2]);
+      btn.dataset.i = i;
+      var frame = document.createElement('span');
+      frame.className = 'sw-frame';
+      var img = document.createElement('img');
+      img.src = '../assets/siwar/b-' + s[0] + '.webp';
+      img.width = 1500;
+      img.height = 1125;
+      img.loading = 'lazy';
+      img.alt = 'Screen ' + s[1] + ', ' + s[2];
+      frame.appendChild(img);
+      btn.appendChild(frame);
+      li.appendChild(btn);
+      var name = document.createElement('span');
+      name.className = 'cs-cell-name';
+      var n = document.createElement('b');
+      n.textContent = s[1];
+      name.appendChild(n);
+      name.appendChild(document.createTextNode(s[2] + ' · ' + s[3]));
+      li.appendChild(name);
+      board.appendChild(li);
+    });
+
+    board.addEventListener('click', function (e) {
+      var btn = e.target.closest('.cs-cell-btn');
+      if (!btn) return;
+      open(parseInt(btn.dataset.i, 10), btn);
+    });
+  }
+
+  function open(i, from) {
+    if (!dialog || !dialog.showModal) return;
+    current = (i + screens.length) % screens.length;
+    var s = screens[current];
+    if (!s[0]) return;
+    lbImg.src = '../assets/siwar/' + s[0] + '.webp';
+    lbImg.alt = 'Screen ' + s[1] + ', ' + s[2];
+    lbName.textContent = s[1] + ' · ' + s[2] + ' · ' + s[3];
+    lastFocus = from || null;
+    dialog.showModal();
+  }
+
+  if (dialog) {
+    document.getElementById('lbPrev').addEventListener('click', function () { open(current - 1); });
+    document.getElementById('lbNext').addEventListener('click', function () { open(current + 1); });
+    document.getElementById('lbClose').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') open(current - 1);
+      if (e.key === 'ArrowRight') open(current + 1);
+    });
+    dialog.addEventListener('close', function () { if (lastFocus) lastFocus.focus(); });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches || !('IntersectionObserver' in window)) return;
+  var observer = new IntersectionObserver(function (entries) {
+    for (var i = 0; i < entries.length; i++) {
+      if (!entries[i].isIntersecting) continue;
+      entries[i].target.classList.add('is-in');
+      observer.unobserve(entries[i].target);
+    }
+  }, { threshold: 0.04, rootMargin: '0px 0px -6% 0px' });
+  var rows = document.querySelectorAll('.cs-hero-shot, .cs-duo, .cs-split, .cs-trio, #board');
+  for (var r = 0; r < rows.length; r++) {
+    var row = rows[r];
+    var cols = 1;
+    var cs = window.getComputedStyle(row);
+    if (cs.display.indexOf('grid') === 0) cols = Math.max(1, cs.gridTemplateColumns.split(' ').length);
+    var kids = row.children, n = 0;
+    for (var k = 0; k < kids.length; k++) {
+      var el = kids[k];
+      if (!el.classList || (!el.classList.contains('cs-fig') && !el.classList.contains('cs-cell'))) continue;
+      el.classList.add('cs-reveal');
+      el.style.transitionDelay = (Math.min(n % cols, 4) * 45) + 'ms';
+      n++;
+      if (el.getBoundingClientRect().top > window.innerHeight) observer.observe(el);
+      else el.classList.add('is-in');
+    }
+    if (row.id === 'board') observer.observe(row);
+  }
+})();
+</script>
+</body>
+</html>
