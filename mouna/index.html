@@ -431,7 +431,7 @@
       var phone = document.createElement('span');
       phone.className = 'phone';
       var img = document.createElement('img');
-      img.src = 'assets/mouna/' + s[0] + '.webp';
+      img.src = '../assets/mouna/' + s[0] + '.webp';
       img.width = 780;
       img.height = 1688;
       img.loading = 'lazy';
@@ -460,7 +460,7 @@
     if (!dialog || !dialog.showModal) return;
     current = (i + screens.length) % screens.length;
     var s = screens[current];
-    lbImg.src = 'assets/mouna/' + s[0] + '.webp';
+    lbImg.src = '../assets/mouna/' + s[0] + '.webp';
     lbImg.alt = 'Screen ' + s[1] + ', ' + s[2];
     lbName.textContent = s[1] + ' · ' + s[2];
     lastFocus = from || null;
