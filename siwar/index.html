@@ -49,7 +49,7 @@
       </dl>
     </header>
 
-    <div class="sw-phones is-3 reveal" id="heroPhones">
+    <div class="sw-phones is-3" id="heroPhones">
       <figure>
         <div class="phone"><img src="../assets/siwar/m/01-home.webp" width="585" height="1266" alt="The SIWAR home on a phone: the wordmark and the language switch, one photograph of a gold hoop, a pearl earring and an amber pendant on linen, then the line handmade accessories, one piece at a time." /></div>
       </figure>
@@ -232,7 +232,7 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.06 });
     items.forEach(function (el) { io.observe(el); });
   }
 
