@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SIWAR · a shop for a brand that sold through Instagram · Bassant Sayed</title>
+<meta name="description" content="Case study: SIWAR, a web shop for a small Egyptian accessories brand that sold through Instagram messages. One stranger arriving, trusting, and paying." />
+<meta property="og:title" content="SIWAR · case study by Bassant Sayed" />
+<meta property="og:description" content="A shop for a small Egyptian brand that sold through Instagram. A stranger arrives, sees the piece, trusts the hands that made it, and pays." />
+<meta property="og:image" content="https://bassantsayed-design.github.io/bassant-sayed/assets/siwar/cover.webp" />
+<meta name="theme-color" content="#F6F3EE" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&family=Noto+Naskh+Arabic:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="icon" type="image/png" href="../assets/penguin-tab-icon.png" />
+<link rel="apple-touch-icon" href="../assets/penguin-tab-icon.png" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<div class="sw-progress" id="swProgress" aria-hidden="true"></div>
+<div class="page">
+  <main class="wrap cs sw">
+
+    <a class="back" href="../ui.html"><span aria-hidden="true">←</span> Back to UI/UX</a>
+
+    <header class="cs-head" id="csHead">
+      <p class="cs-kicker">Case study · SIWAR · 2026</p>
+      <h1 class="cs-title">SIWAR<span class="cs-title-ar" lang="ar" dir="rtl">سِوار</span></h1>
+      <p class="cs-promise">A shop for a small Egyptian brand that sold through Instagram messages. A stranger arrives, sees the piece, trusts the hands that made it, and pays. <em>Not a catalogue: a counter.</em></p>
+
+      <div class="cs-hero-cta">
+        <a class="cs-cta-btn" href="app/" target="_blank" rel="noreferrer">Try the prototype <span aria-hidden="true">→</span></a>
+        <span class="cs-cta-note">The whole flow, tappable, on a phone. English with the Arabic switch, no download.</span>
+      </div>
+
+      <dl class="cs-meta">
+        <div>
+          <dt>Role</dt>
+          <dd>UI/UX design, English and Arabic</dd>
+        </div>
+        <div>
+          <dt>Platform</dt>
+          <dd>Responsive web shop · 390 and desktop</dd>
+        </div>
+        <div>
+          <dt>Year</dt>
+          <dd>2026</dd>
+        </div>
+      </dl>
+    </header>
+
+    <div class="sw-phones is-3" id="heroPhones">
+      <figure>
+        <div class="phone"><img src="../assets/siwar/m/01-home.webp" width="585" height="1266" alt="The SIWAR home on a phone: the wordmark and the language switch, one photograph of a gold hoop, a pearl earring and an amber pendant on linen, then the line handmade accessories, one piece at a time." /></div>
+      </figure>
+      <figure>
+        <div class="phone"><img src="../assets/siwar/m/03-product.webp" width="585" height="1266" alt="The product page on a phone: the Drop necklace photographed large, three thumbnails under it, the piece name, and 610 EGP at the same weight as the name." loading="lazy" /></div>
+      </figure>
+      <figure>
+        <div class="phone"><img src="../assets/siwar/m/06a-favorites.webp" width="585" height="1266" alt="The favourites screen on a phone: three saved pieces with their prices and an add to cart under each." loading="lazy" /></div>
+      </figure>
+    </div>
+
+    <section class="group" id="problem">
+      <div class="sw-head">
+        <span class="sw-num">01</span>
+        <h2 class="h2">The problem</h2>
+        <p class="sw-kicker">Who it is for, and why it exists</p>
+      </div>
+      <div class="cs-blocks reveal">
+        <p>The brand is one person in Tanta making gold-plated brass, freshwater pearl and stone pieces by hand, in small batches, and selling them through Instagram messages. That works for people who already know her. It fails the person who has never heard of her.</p>
+        <p>The shop is for that person. She found the brand through a shared post, she is holding a phone, and she is deciding in under a minute whether this is real. So the page has three jobs, in that order: let her see the piece, let her believe who made it, and let her pay without asking anyone anything.</p>
+      </div>
+    </section>
+
+    <section class="group" id="research">
+      <div class="sw-head">
+        <span class="sw-num">02</span>
+        <h2 class="h2">The research</h2>
+        <p class="sw-kicker">What was looked at before a screen was drawn</p>
+      </div>
+      <div class="cs-blocks reveal">
+        <p>Before a screen was drawn I read the shop that already exists: the Instagram grid where each piece is announced, the direct messages where an order actually happens, and the two ways people here pay without a card.</p>
+        <p>Nothing was missing from the brand. The photography was already good, the pieces were one person's hands, and the price was already agreed in a message. What was missing was a place where a stranger could do all of it alone.</p>
+      </div>
+      <ul class="sw-strip reveal d1" aria-label="What the research settled">
+        <li><b>Instagram DMs</b></li>
+        <li><b>Small batches</b></li>
+        <li><b>Cash on delivery</b></li>
+        <li><b>InstaPay, Vodafone Cash</b></li>
+      </ul>
+    </section>
+
+    <section class="group" id="decisions">
+      <div class="sw-head">
+        <span class="sw-num">03</span>
+        <h2 class="h2">The decisions</h2>
+        <p class="sw-kicker">What was done, and why</p>
+      </div>
+
+      <div class="sw-row">
+        <div class="sw-row-text reveal">
+          <p>An order total is four numbers that live on different screens: the goods, the shipping fee by governorate, the free-shipping threshold, and the 20 EGP cash on delivery. Each one can look reasonable where it is written and wrong where it is read.</p>
+          <p>So they stopped being four numbers and became one rule: one threshold, one governorate table, the fee added once, the same words wherever shipping is mentioned. The cart reads the same total the home strip promised.</p>
+        </div>
+        <div class="reveal d1">
+          <div class="sw-bignum">
+            <span>Total in Tanta</span>
+            <b>1,210</b>
+            <em>1,150 of goods, 60 of shipping, free from 1,550, and 20 more at the door.</em>
+          </div>
+        </div>
+      </div>
+
+      <div class="sw-phones is-2 reveal" style="margin-top:26px">
+        <figure>
+          <div class="phone"><img src="../assets/siwar/m/05-cart.webp" width="585" height="1266" alt="The cart on a phone: subtotal, shipping to Tanta and Gharbia, the total of 1,210, and the line saying 340 is left to free shipping from 1,550." loading="lazy" /></div>
+          <figcaption><b>05 · The cart.</b> The arithmetic, in one column, at the size she reads it</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="../assets/siwar/m/07-checkout.webp" width="585" height="1266" alt="The checkout on a phone: the delivery address in Tanta, the shipping choice at 60 EGP, and the cash on delivery option with its 20 EGP fee." loading="lazy" /></div>
+          <figcaption><b>07 · Shipping and payment.</b> 60 inside Gharbia, 75 outside, said once</figcaption>
+        </figure>
+      </div>
+
+      <div class="sw-row is-flip" style="margin-top:44px">
+        <div class="sw-row-text reveal">
+          <p>Arabic runs right to left, and a Latin string inside it is a run of its own. Left alone, the browser reorders it: a phone number can come back as three groups in the wrong order, which is not a phone number to anyone who lives here.</p>
+          <p>Every Latin string is isolated as its own left-to-right run at the markup level, so the price, the phone number and the order number keep their digits in both directions. The whole layout mirrors; the data does not.</p>
+        </div>
+        <div class="reveal d1">
+          <div class="sw-wide">
+            <figure class="cs-fig">
+              <div class="sw-frame"><img src="../assets/siwar/d-switch.webp" width="1600" height="1417" alt="The product page twice on desktop: in English with the gallery on the left and the details on the right, and in Arabic with the whole layout mirrored and the same price in Latin digits." loading="lazy" /></div>
+              <figcaption><b>The same piece, both directions, shown once at desktop size because the pair is the point.</b> Same grid, mirrored, and 610 EGP reading the same in both.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="group" id="screens">
+      <div class="sw-head">
+        <span class="sw-num">04</span>
+        <h2 class="h2">The screens</h2>
+        <p class="sw-kicker">Six that earn their place, and the prototype for the rest</p>
+      </div>
+
+      <ul class="sw-strip reveal" aria-label="The buying flow">
+        <li><b>01</b> Home</li><li><b>02</b> Shop</li><li><b>03</b> Piece</li><li><b>05</b> Cart</li><li><b>07</b> Checkout</li><li><b>08</b> Card</li><li><b>10</b> Placed</li><li><b>11</b> Tracked</li>
+      </ul>
+      <p class="reveal d1" style="font-size:13px;line-height:1.8;color:#6E675E;margin:10px 0 0">Off that line sit the states a shop is actually made of: sold out, the empty cart, favourites, the card the bank refuses, the minute of processing, the transfer that has not landed, the search that finds nothing. All of them are in the prototype.</p>
+
+      <div class="sw-full reveal">
+        <figure>
+          <div class="phone"><img src="../assets/siwar/m/03-product.webp" width="585" height="1266" alt="The product page at full size: the piece photographed large, three thumbnails, the name, the length, 610 EGP, and the buy button above the fold." loading="lazy" /></div>
+          <figcaption><b>03 · The piece.</b> The price at the same weight as the name, the length in the open, and the save where the decision is</figcaption>
+        </figure>
+      </div>
+
+      <div class="sw-phones is-2 reveal" style="margin-top:34px">
+        <figure>
+          <div class="phone"><img src="../assets/siwar/m/06a-favorites.webp" width="585" height="1266" alt="Favourites on a phone: three saved pieces with prices, an add to cart under each, and the line saying nothing saved is reserved." loading="lazy" /></div>
+          <figcaption><b>06a · Favourites.</b> The heart, with something in it, and the line that says what the heart does not do</figcaption>
+        </figure>
+        <figure>
+          <div class="phone"><img src="../assets/siwar/m/08-payment.webp" width="585" height="1266" alt="The card screen on a phone: the card fields, and under the button the other ways to pay, InstaPay, Vodafone Cash and cash on delivery." loading="lazy" /></div>
+          <figcaption><b>08 · Card.</b> The methods an Egyptian buyer actually uses, sitting under the card, not hidden behind a link</figcaption>
+        </figure>
+      </div>
+
+      <div class="sw-full reveal" style="margin-top:34px">
+        <figure>
+          <div class="phone"><img src="../assets/siwar/m/09-payment-failed.webp" width="585" height="1266" alt="The refusal screen on a phone: a banner naming order SIW-1042 and saying the bank declined, the card number cleared, the name kept, and three other ways to pay." loading="lazy" /></div>
+          <figcaption><b>09 · The card the bank refuses.</b> The order number on the banner so nothing feels lost, the card cleared, her name kept, and three ways forward</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="group sw-close" id="close-up">
+      <div class="sw-head">
+        <span class="sw-rule" aria-hidden="true"></span>
+        <h2 class="h2">The close-up</h2>
+        <p class="sw-kicker">A large picture of a small detail</p>
+      </div>
+      <div class="cs-blocks reveal">
+        <p>The order is decided in six small places, none of them bigger than a fingertip. Each one below is a crop of the prototype at twice the size.</p>
+      </div>
+
+      <div class="sw-crops">
+        <figure class="sw-crop reveal">
+          <div class="sw-frame"><img src="../assets/siwar/crops/price-soldout.webp" width="748" height="356" alt="Two shop cards side by side: the Thread necklace at 380 EGP, and the Stone necklace with a Sold out badge on the photograph and Sold out in place of its price." loading="lazy" /></div>
+          <figcaption><b>Sold out takes the price's place, in the price's line.</b> A card never shows a number that cannot be bought.</figcaption>
+        </figure>
+        <figure class="sw-crop reveal d1">
+          <div class="sw-frame"><img src="../assets/siwar/crops/heart.webp" width="748" height="356" alt="The top of two shop cards: an outlined empty heart on the Thread necklace, and the same heart filled in gold on the Moon hoops." loading="lazy" /></div>
+          <figcaption><b>The heart is a 34 px target on the photograph itself.</b> Empty until it is tapped, filled while the thumb is still there.</figcaption>
+        </figure>
+        <figure class="sw-crop reveal">
+          <div class="sw-frame"><img src="../assets/siwar/crops/free-shipping.webp" width="748" height="322" alt="The bottom of the cart: subtotal 1,150 EGP, shipping to Tanta 60 EGP, a total of 1,210 EGP, and the line saying 340 EGP to free shipping over 1,550 EGP." loading="lazy" /></div>
+          <figcaption><b>Free shipping is a distance, not a slogan.</b> The cart names the 340 left and the 1,550 it closes at.</figcaption>
+        </figure>
+        <figure class="sw-crop reveal d1">
+          <div class="sw-frame"><img src="../assets/siwar/crops/card-error.webp" width="748" height="322" alt="The card number field after a refusal: empty, outlined in red, with the line re-enter the number, the bank declined it, underneath." loading="lazy" /></div>
+          <figcaption><b>A refused card comes back empty, with the reason under it.</b> The name stays where she typed it.</figcaption>
+        </figure>
+        <figure class="sw-crop reveal">
+          <div class="sw-frame"><img src="../assets/siwar/crops/phone-ar.webp" width="748" height="408" alt="The name and mobile fields on the Arabic checkout: Arabic labels on the right, Sara Ahmed set right, and 010 1234 5678 reading left to right in its own box." loading="lazy" /></div>
+          <figcaption><b>The number keeps its groups and its left-to-right order.</b> Everything around it runs right to left.</figcaption>
+        </figure>
+        <figure class="sw-crop reveal d1">
+          <div class="sw-frame"><img src="../assets/siwar/crops/length-guide.webp" width="748" height="408" alt="The length picker: 45 cm selected, 50 cm beside it, and the guide underneath showing where each one sits on the body." loading="lazy" /></div>
+          <figcaption><b>Length is decided with the guide open.</b> In centimetres, and in where they land on the body.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="group" id="experience">
+      <div class="sw-head">
+        <span class="sw-num">05</span>
+        <h2 class="h2">The experience</h2>
+        <p class="sw-kicker">The whole flow, clickable</p>
+      </div>
+      <div class="cs-blocks reveal">
+        <p>Eighteen screens, wired in order, with the states reachable and the Arabic switch live. It is the same build the screens above came from.</p>
+      </div>
+      <div class="sw-try reveal d1">
+        <div>
+          <span class="sw-try-kicker">The prototype</span>
+          <p>The whole flow, tappable, on a phone. English first, the Arabic switch in the header.</p>
+        </div>
+        <a class="cs-cta-btn" href="app/" target="_blank" rel="noreferrer">Try the prototype <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="group" id="result">
+      <div class="sw-head">
+        <span class="sw-num">06</span>
+        <h2 class="h2">The result</h2>
+        <p class="sw-kicker">What holds now, and what is still open</p>
+      </div>
+      <div class="cs-blocks reveal">
+        <p>A stranger can now do the whole thing alone: see the piece, read the price, choose how to pay, and know where the order stands. The arithmetic holds across every screen it appears on, and the Arabic build mirrors the English one without breaking a number.</p>
+        <p>What is not finished: the photography is generated for the presentation and is replaced by the brand's own before launch, and the reviews, the policy terms and the payment numbers are marked placeholders in the deck and labelled as such on the screens. Next, I would test the checkout with three people who have never bought from a small shop online, and watch where they stop.</p>
+      </div>
+    </section>
+
+    <section class="group">
+      <div>
+        <p class="label">Contact</p>
+        <h2 class="h2">Say hello</h2>
+      </div>
+      <p class="closing">Bassant Sayed · SIWAR · 2026. Eighteen screens from the project deck, 22 December 2026, English first and mirrored into Arabic. The photography is generated for the presentation and is replaced by the brand's own before launch.</p>
+    </section>
+
+  </main>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // reveal once, on scroll
+  var items = [].slice.call(document.querySelectorAll('.reveal'));
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -4% 0px', threshold: 0.06 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  // images settle instead of snapping in
+  [].slice.call(document.querySelectorAll('.sw-phones img')).forEach(function (img) {
+    if (reduce) { img.classList.add('is-settled'); return; }
+    if (img.complete) { requestAnimationFrame(function () { img.classList.add('is-settled'); }); }
+    else { img.addEventListener('load', function () { img.classList.add('is-settled'); }, { once: true }); }
+  });
+
+  // thin progress line + quiet header
+  var bar = document.getElementById('swProgress');
+  var head = document.getElementById('csHead');
+  var ticking = false;
+  function frame() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (bar) bar.style.transform = 'scaleX(' + p + ')';
+    if (head) head.classList.toggle('is-quiet', window.scrollY > 220);
+    ticking = false;
+  }
+  if (!reduce) {
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+    }, { passive: true });
+    frame();
+  }
+})();
+</script>
+
+<script>
+/* the pictures arrive in order, a short step behind each other */
+(function () {
+  'use strict';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('IntersectionObserver' in window)) return;
+
+  var units = [].slice.call(document.querySelectorAll('main figure')).filter(function (f) {
+    if (f.classList.contains('reveal') || f.classList.contains('cs-reveal')) return false;
+    return !!f.querySelector('img');
+  });
+  if (!units.length) return;
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+  var counted = [];
+  var tally = function (parent) {
+    for (var i = 0; i < counted.length; i++) if (counted[i].parent === parent) return counted[i];
+    var row = { parent: parent, n: 0 };
+    counted.push(row);
+    return row;
+  };
+
+  units.forEach(function (figure) {
+    var row = tally(figure.parentNode);
+    var step = row.n;
+    row.n += 1;
+    figure.classList.add('cs-img');
+    figure.style.transitionDelay = Math.min(step, 5) * 90 + 'ms';
+    observer.observe(figure);
+  });
+})();
+</script>
+</body>
+</html>
