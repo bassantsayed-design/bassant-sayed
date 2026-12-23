@@ -798,3 +798,27 @@ body {
   .sw-phones.is-3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sw-phones.is-3 figure:nth-child(3){display:none}
 }
+
+/* ============================================================
+   SIWAR case study — the close-up. Crops of the prototype cut
+   at twice the size, set on the shop's own paper. Nothing here
+   touches the six sections, the screens, the hero or the motion.
+   ============================================================ */
+
+/* where a section number would sit, a short gold rule: this is an inset, not a seventh section */
+.sw-rule{ display:block; width:22px; height:1px; margin-top:19px; background:var(--sw-gold,#B08A4F); }
+
+.sw-crops{ display:grid; gap:32px 26px; margin:26px 0 0; align-items:stretch; }
+.sw-crop{ margin:0; display:flex; flex-direction:column; gap:12px; min-width:0; }
+.sw-crop .sw-frame{ flex:1 1 auto; display:grid; place-items:center; border-radius:12px; background:var(--sw-paper,#F6F3EE); }
+.sw-crop img{ display:block; width:100%; height:auto; }
+.sw-crop figcaption{ margin:0; font-size:12px; line-height:1.7; color:var(--ink-2,#6E675E); }
+.sw-crop figcaption b{ font-weight:500; color:var(--ink,#1C1A17); }
+
+@media (min-width:720px){
+  .sw-crops{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px 34px; }
+  .sw-crop figcaption{ font-size:12.5px; }
+}
+@media (prefers-reduced-motion: reduce){
+  .sw-crop img{ transition:none; }
+}
