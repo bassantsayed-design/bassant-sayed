@@ -56,11 +56,29 @@
     }
 
     if (reel) {
+        var canHover = window.matchMedia('(hover: hover)').matches;
         reel.muted = true;
-        var play = reel.play();
-        if (play && play.catch) play.catch(function () {});
+
+        function startReel() {
+            var attempt = reel.play();
+            if (attempt && attempt.catch) attempt.catch(function () {});
+        }
+
+        /* reduced motion: the reel rests on its poster until someone asks for it */
+        if (!reduce.matches) startReel();
+
+        /* with a pointer it plays while the pointer is on it, and rests when it leaves */
+        if (canHover && !reduce.matches) {
+            var reelHold = reel.closest('.film-frame') || reel;
+            reelHold.addEventListener('pointerenter', startReel);
+            reelHold.addEventListener('pointerleave', function () { reel.pause(); });
+        }
+
+        /* a tap plays and pauses; the sound keeps its own button */
         reel.addEventListener('click', function () {
-            setSound(reel.muted);
+            if (canHover) { setSound(reel.muted); return; }
+            if (reel.paused) startReel();
+            else reel.pause();
         });
         if (soundBtn) {
             soundBtn.addEventListener('click', function (event) {

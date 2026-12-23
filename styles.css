@@ -808,11 +808,12 @@ body {
 /* where a section number would sit, a short gold rule: this is an inset, not a seventh section */
 .sw-rule{ display:block; width:22px; height:1px; margin-top:19px; background:var(--sw-gold,#B08A4F); }
 
-.sw-crops{ display:grid; gap:32px 26px; margin:26px 0 0; align-items:stretch; }
-.sw-crop{ margin:0; display:flex; flex-direction:column; gap:12px; min-width:0; }
-.sw-crop .sw-frame{ flex:1 1 auto; display:grid; place-items:center; border-radius:12px; background:var(--sw-paper,#F6F3EE); }
+.sw-crops{ display:grid; gap:32px 26px; margin:26px 0 0; align-items:start; }
+.sw-crop{ margin:0; display:block; min-width:0; }
+/* the plate is the crop: no mat, no letterboxing, the frame edge sits on the photograph */
+.sw-crop .sw-frame{ border-radius:12px; overflow:hidden; background:var(--sw-paper,#F6F3EE); }
 .sw-crop img{ display:block; width:100%; height:auto; }
-.sw-crop figcaption{ margin:0; font-size:12px; line-height:1.7; color:var(--ink-2,#6E675E); }
+.sw-crop figcaption{ margin:12px 0 0; font-size:12px; line-height:1.7; color:var(--ink-2,#6E675E); }
 .sw-crop figcaption b{ font-weight:500; color:var(--ink,#1C1A17); }
 
 @media (min-width:720px){
@@ -821,4 +822,61 @@ body {
 }
 @media (prefers-reduced-motion: reduce){
   .sw-crop img{ transition:none; }
+}
+
+/* ============================================================
+   Quiet motion, added on top of what was already here:
+   1. work cards lean in a little and a line rises under the photograph
+   2. pictures inside the case studies arrive one after another
+   Nothing loops, bounces or travels far. Everything below is off
+   for anyone who asks for reduced motion.
+   ============================================================ */
+
+/* 1. work cards -------------------------------------------------- */
+.cs-card-cover { position: relative; }
+.cs-card-cover img { transition: transform 400ms cubic-bezier(.22, .7, .2, 1); }
+.thumb-img { transition: transform 400ms cubic-bezier(.22, .7, .2, 1); }
+
+.cs-card-cover::after {
+  content: "View case study";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 26px 16px 13px;
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #FBF6EE;
+  background: linear-gradient(to top, rgba(43, 35, 32, .58), rgba(43, 35, 32, 0));
+  opacity: 0;
+  transform: translateY(9px);
+  transition: opacity 260ms ease, transform 400ms cubic-bezier(.22, .7, .2, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cs-card:hover .cs-card-cover img,
+  .cs-card:focus-visible .cs-card-cover img { transform: scale(1.03); }
+  .cs-card:hover .cs-card-cover::after,
+  .cs-card:focus-visible .cs-card-cover::after { opacity: 1; transform: none; }
+
+  .project:hover .thumb-img { transform: translateX(-50%) scale(1.03); }
+  .project:hover .thumb-img.thumb-wide { transform: scale(1.03); }
+}
+
+/* a phone never shows the line, and reduced motion never shows it either */
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .cs-card-cover::after { content: none; }
+  .cs-card-cover img, .thumb-img { transition: none; }
+}
+
+/* 2. pictures inside the case studies, in order ------------------- */
+.cs-img {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 480ms cubic-bezier(.22, .7, .2, 1), transform 480ms cubic-bezier(.22, .7, .2, 1);
+}
+.cs-img.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-img, .cs-img.is-in { opacity: 1; transform: none; transition: none; }
 }
