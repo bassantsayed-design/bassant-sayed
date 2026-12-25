@@ -364,6 +364,12 @@
                 event.preventDefault();
                 event.stopPropagation();
                 if (thumb.querySelector('.thumb-video')) return;
+                var others = document.querySelectorAll('.thumb-video');
+                for (var o = 0; o < others.length; o++) {
+                    others[o].pause();
+                    if (others[o].parentNode) others[o].parentNode.classList.remove('is-playing');
+                    others[o].remove();
+                }
                 var v = document.createElement('video');
                 v.className = 'thumb-video';
                 if (thumb.getAttribute('data-fit') === 'contain') v.classList.add('thumb-video-contain');
