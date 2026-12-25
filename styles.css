@@ -250,6 +250,7 @@ body {
 .thumb-play:hover { transform: scale(1.06); background: #FCF7F1; }
 .thumb-play:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .thumb-video { position: absolute; inset: 0; z-index: 4; width: 100%; height: 100%; object-fit: cover; background: #2B2320; }
+.thumb-video.thumb-video-contain { object-fit: contain; background: transparent; }
 .thumb.is-playing::before { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .thumb-play, .thumb-play:hover { transition: none; transform: none; } }
 

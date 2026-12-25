@@ -366,6 +366,7 @@
                 if (thumb.querySelector('.thumb-video')) return;
                 var v = document.createElement('video');
                 v.className = 'thumb-video';
+                if (thumb.getAttribute('data-fit') === 'contain') v.classList.add('thumb-video-contain');
                 v.src = thumb.getAttribute('data-video');
                 v.poster = thumb.querySelector('.thumb-img') ? thumb.querySelector('.thumb-img').getAttribute('src') : '';
                 v.controls = true;
