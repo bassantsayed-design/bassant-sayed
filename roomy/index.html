@@ -19,6 +19,8 @@
 <body>
 <a class="back" href="../index.html"><span aria-hidden="true">←</span> Back to the portfolio</a>
 <div id="root"></div>
-<script src="roomy-main.js" defer></script>
+<script>window.require=function(i){return i==="react"?window.__ROOMY_REACT__:i==="react-dom/client"?window.__ROOMY_RDC__:window.__ROOMY_JSX__;};</script>
+<script src="roomy-react.js" defer></script>
+<script src="roomy-app.js" defer></script>
 </body>
 </html>
