@@ -6,7 +6,7 @@
 <title>CLINIQ · a waiting room that tells you before your turn · Bassant Sayed</title>
 <meta name="description" content="Case study: CLINIQ, a queue app for a small Egyptian clinic. A place held while the patient is out of the corridor, a ten-minute rule, and a phone that says how many numbers are left." />
 <meta property="og:title" content="CLINIQ · case study by Bassant Sayed" />
-<meta property="og:description" content="A waiting room that tells you before your turn, so you can leave the corridor and come back in time. Arabic first, one reception screen, nine patient screens." />
+<meta property="og:description" content="A waiting room that tells you before your turn, so you can leave the corridor and come back in time. Arabic first, one reception screen, twenty-two patient screens." />
 <meta property="og:image" content="https://bassantsayed-design.github.io/bassant-sayed/assets/cliniq/hero.webp" />
 <meta name="theme-color" content="#F5F7F8" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
 <style>
   /* CLINIQ carries its own palette on top of the portfolio stylesheet */
   @font-face { font-family: "PlexAr"; src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
-  @font-face { font-family: "PlexAr"; src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "PlexAr"; src: url("assets/fonts/cliniq-plex-semibold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
   @font-face { font-family: "PlexMono"; src: url("assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
 
   :root {
@@ -66,7 +66,86 @@
   .cs-src li { font-size: 12px; line-height: 1.6; color: var(--ink-2); padding-top: 10px; border-top: 1px solid var(--hair); }
   .cs-src b { color: var(--ink); font-weight: 500; }
   .cs-src a { color: var(--ink-2); word-break: break-all; }
+
+  /* ---- presentation v3: visual first ---- */
+  .cq-hero{position:relative;display:block;min-height:600px;margin:6px 0 30px;padding:0;border-radius:30px;background:#0E1726;color:#fff;overflow:hidden}
+  .cq-hero::after{content:"";position:absolute;right:6%;top:12%;width:320px;height:320px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,191,113,.16),transparent 72%);pointer-events:none}
+  .cq-hero-copy{position:relative;z-index:2;max-width:560px;padding:58px 0 54px 48px}
+  .cq-hero .cs-kicker{color:#8A97A6}
+  .cq-hero h1{margin:0;font-weight:600}
+  .cq-hero h1 .wm{display:block;font-family:"PlexMono",monospace;font-size:13px;letter-spacing:.34em;color:#7E8B99;text-transform:uppercase;animation:up .6s cubic-bezier(.2,.8,.2,1) both}
+  .cq-hero h1 .hl{display:block;margin-top:18px;font-family:var(--arabic);font-weight:600;font-size:clamp(31px,3.5vw,44px);line-height:1.42;color:#fff;letter-spacing:0;text-align:left;animation:up .8s cubic-bezier(.2,.8,.2,1) .12s both}
+  .cq-hero-sub{margin:22px 0 0;font-size:16.5px;line-height:1.62;color:#B7C3D0;max-width:42ch;animation:up .7s cubic-bezier(.2,.8,.2,1) .26s both}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .cq-hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px;align-items:center;animation:up .7s cubic-bezier(.2,.8,.2,1) .38s both}
+  .cq-hero-cta .go{background:#2FBF71;color:#062514;border-radius:999px;padding:14px 24px;font-size:14px;font-weight:500;text-decoration:none;display:inline-flex;gap:10px;align-items:center;transition:background .2s,transform .2s}
+  .cq-hero-cta .go:hover{background:#3ed882;transform:translateY(-1px)}
+  .cq-hero-ghost{color:#C7D2DE;text-decoration:none;font-size:13px;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:3px}
+  .cq-hero-meta{display:flex;gap:30px;margin:30px 0 0;padding:20px 0 0;list-style:none;border-top:1px solid rgba(255,255,255,.13);animation:up .7s cubic-bezier(.2,.8,.2,1) .5s both}
+  .cq-hero-meta b{display:block;font-family:"PlexMono",monospace;font-size:23px;font-weight:600;color:#2FBF71;letter-spacing:-.01em}
+  .cq-hero-meta span{display:block;margin-top:5px;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#7E8B99}
+
+  .cq-stage{position:absolute;right:54px;top:50%;transform:translateY(-50%);z-index:2;width:252px;animation:stagein 1s cubic-bezier(.2,.8,.2,1) .3s both}
+  @keyframes stagein{from{opacity:0;transform:translateY(calc(-50% + 22px))}to{opacity:1;transform:translateY(-50%)}}
+  .cq-frame{box-sizing:border-box;position:relative;width:252px;height:546px;border-radius:44px;background:#0A0F18;padding:9px;box-shadow:0 44px 80px -34px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.07)}
+  .cq-frame::before{content:"";position:absolute;left:50%;transform:translateX(-50%);top:13px;width:88px;height:20px;border-radius:999px;background:#0A0F18;z-index:3}
+  .cq-frame{overflow:hidden}
+  .cq-frame iframe{position:absolute;left:9px;top:9px;width:430px;height:932px;border:0;background:#F5F7F8;display:block;transform:scale(0.5442);transform-origin:top left}
+  .cq-live{position:absolute;left:-26px;bottom:26px;z-index:4;display:flex;align-items:center;gap:8px;background:#fff;color:#0E1726;border-radius:999px;padding:8px 14px;font-family:var(--arabic);font-size:12px;box-shadow:0 14px 30px -16px rgba(0,0,0,.5);animation:up .7s cubic-bezier(.2,.8,.2,1) 1.15s both}
+  .cq-live i{width:7px;height:7px;border-radius:50%;background:#2FBF71;box-shadow:0 0 0 0 rgba(47,191,113,.7);animation:pulse 2.4s ease-out infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,191,113,.55)}70%{box-shadow:0 0 0 9px rgba(47,191,113,0)}100%{box-shadow:0 0 0 0 rgba(47,191,113,0)}}
+  @media (max-width:1080px){
+    .cq-hero{min-height:0;padding:0 0 10px}
+    .cq-hero-copy{max-width:none;padding:34px 26px 26px}
+    .cq-stage{position:static;right:auto;top:auto;transform:none;animation:none;width:auto;display:flex;justify-content:center;padding:0 26px 40px}
+    .cq-frame{width:252px;height:546px}
+    .cq-live{left:0;bottom:16px}
+    .cq-hero-meta{gap:22px}
+  }
+  .cq-rail{flex:0 0 auto;margin:0 0 42px;overflow:hidden;position:relative;padding:6px 0}
+  .cq-rail::before,.cq-rail::after{content:"";position:absolute;top:0;bottom:0;width:64px;z-index:2;pointer-events:none}
+  .cq-rail::before{left:0;background:linear-gradient(90deg,var(--ground),rgba(245,247,248,0))}
+  .cq-rail::after{right:0;background:linear-gradient(270deg,var(--ground),rgba(245,247,248,0))}
+  .cq-rail-track{display:flex;gap:14px;width:max-content;animation:slide 52s linear infinite}
+  .cq-rail:hover .cq-rail-track{animation-play-state:paused}
+  .cq-rail img{width:152px;border-radius:16px;box-shadow:0 14px 30px -20px rgba(14,23,38,.55);display:block}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  .cq-flow{margin:26px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;position:relative}
+  .cq-flow li{position:relative;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:16px 12px 14px;text-align:center}
+  .cq-flow li::after{content:"";position:absolute;right:-9px;top:50%;width:7px;height:7px;border-left:1.5px solid #A9B4C1;border-bottom:1.5px solid #A9B4C1;transform:translateY(-50%) rotate(45deg);z-index:2}
+  .cq-flow li:last-child::after{display:none}
+  .cq-flow .fn{display:block;font-family:"PlexMono",monospace;font-size:10px;color:#2FBF71;letter-spacing:.08em}
+  .cq-flow b{display:block;margin-top:7px;font-family:var(--arabic);font-size:14.5px;font-weight:600;color:var(--ink)}
+  .cq-flow small{display:block;margin-top:4px;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--taupe)}
+  .cq-flow li.hot{background:#0E1726;border-color:#0E1726}
+  .cq-flow li.hot b{color:#fff}.cq-flow li.hot .fn{color:#2FBF71}.cq-flow li.hot small{color:#8A97A6}
+  .cq-flow li.hot::after{border-color:#2FBF71}
+  .cq-gap{margin-top:16px!important;padding:14px 16px;border-left:2px solid #2FBF71;background:rgba(47,191,113,.06);font-size:13px!important}
+  @media (max-width:860px){.cq-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.cq-flow li::after{display:none}}
+
+  .cq-ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:26px 0 0}
+  .cq-ba div{border-radius:20px;padding:24px;background:#fff;border:1px solid var(--hair)}
+  .cq-ba .now{background:#0E1726;border-color:#0E1726;color:#fff}
+  .cq-ba .tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe)}
+  .cq-ba .now .tag{color:#7E8B99}
+  .cq-ba b{display:block;font-family:var(--arabic);font-size:19px;font-weight:600;margin-top:10px;line-height:1.5}
+  .cq-ba p{margin:8px 0 0;font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+  .cq-ba .now p{color:#B4C0CD}
+  @media (max-width:700px){.cq-ba{grid-template-columns:1fr}}
+
+  .cq-grid6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:26px 0 0}
+  .cq-grid6 figure{margin:0}
+  .cq-grid6 img{width:100%;border-radius:16px;border:1px solid var(--hair);display:block;background:#fff}
+  .cq-grid6 figcaption{margin-top:9px;font-size:12px;line-height:1.6;color:var(--ink-2)}
+  .cq-grid6 figcaption b{color:var(--ink);font-weight:500}
+  @media (max-width:760px){.cq-grid6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+  .cq-rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .cq-rv.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.cq-rv{opacity:1;transform:none}.cq-rail-track{animation:none}.cq-live{animation:none}.cq-frame{animation:none}}
 </style>
+<link rel="stylesheet" href="hire.css" />
 </head>
 <body>
 <div class="page">
@@ -74,36 +153,36 @@
 
     <a class="back" href="../index.html"><span aria-hidden="true">←</span> Back to the portfolio</a>
 
-    <header class="cs-head">
-      <p class="cs-kicker">Case study · CLINIQ · 2026</p>
-      <h1 class="cs-title">CLINIQ<span class="cs-title-ar" lang="ar" dir="rtl">كلينيك</span></h1>
-      <p class="cs-promise">A waiting room that tells you before your turn, so you can leave the corridor and come back in time. The number, the minutes left, and a place that is still yours while you are out of the building. <em>It is not a booking app.</em></p>
-
-      <div class="cs-hero-cta">
-        <a class="cs-cta-btn" href="app/" target="_blank" rel="noreferrer">Try the prototype <span class="ar" lang="ar" dir="rtl">جرّبه</span> <span aria-hidden="true">→</span></a>
-        <span class="cs-cta-note">Nine patient screens and the reception screen, tappable, on a phone. Arabic, no download.</span>
+    <header class="cq-hero">
+      <div class="cq-hero-copy">
+        <p class="cq-kicker">Case study · CLINIQ · 2026</p>
+        <h1>
+          <span class="wm">CLINIQ</span>
+          <span class="hl" lang="ar" dir="rtl">غرفة انتظار<br />بتقولك قبل دورك.</span>
+        </h1>
+        <p class="cq-hero-sub">The patient leaves the corridor. Her number waits for her, and the phone says when to come back.</p>
+        <div class="cq-hero-cta">
+          <a class="go" href="app/v2/" target="_blank" rel="noreferrer">Open the prototype <span aria-hidden="true">→</span></a>
+          <a class="cq-hero-ghost" href="#flow">See the flow</a>
+        </div>
+        <ul class="cq-hero-meta">
+          <li><b>22</b><span>patient screens</span></li>
+          <li><b>01</b><span>reception screen</span></li>
+          <li><b>AR</b><span>RTL first</span></li>
+        </ul>
       </div>
-
-      <dl class="cs-meta">
-        <div>
-          <dt>Role</dt>
-          <dd>Research, UI/UX design, Arabic copy, identity, clickable prototype</dd>
-        </div>
-        <div>
-          <dt>Platform</dt>
-          <dd>Mobile · 390 × 844, plus one reception screen</dd>
-        </div>
-        <div>
-          <dt>Year</dt>
-          <dd>2026</dd>
-        </div>
-      </dl>
+      <div class="cq-stage">
+        <div class="cq-frame"><iframe src="app/v2/#home" title="CLINIQ prototype, live and tappable" loading="lazy"></iframe></div>
+        <div class="cq-live"><i></i>شغال دلوقتي · جرّبه</div>
+      </div>
     </header>
 
-    <figure class="cs-hero-shot">
-      <img src="assets/hero.webp" width="2000" height="1150" alt="Three CLINIQ screens on a cool grey canvas: the message that reaches the patient on WhatsApp with her number, the numbers ahead and the hour to be back, the screen for a doctor running twenty-five minutes late, and the queue board with the number 17." />
-      <figcaption class="cs-cap"><span class="n">01</span> · The message that reaches her on WhatsApp, the screen for a doctor running twenty-five minutes late, and the board. The promise arrives before she has to decide anything.</figcaption>
-    </figure>
+    <div class="cq-rail" aria-hidden="true">
+      <div class="cq-rail-track">
+        <img src="assets/v2/splash.webp" alt="" /><img src="assets/v2/auth.webp" alt="" /><img src="assets/v2/home.webp" alt="" /><img src="assets/v2/vtype.webp" alt="" /><img src="assets/v2/day.webp" alt="" /><img src="assets/v2/confirm.webp" alt="" /><img src="assets/v2/board.webp" alt="" /><img src="assets/v2/out.webp" alt="" /><img src="assets/v2/reminder.webp" alt="" /><img src="assets/v2/labs.webp" alt="" /><img src="assets/v2/profile.webp" alt="" />
+        <img src="assets/v2/splash.webp" alt="" /><img src="assets/v2/auth.webp" alt="" /><img src="assets/v2/home.webp" alt="" /><img src="assets/v2/vtype.webp" alt="" /><img src="assets/v2/day.webp" alt="" /><img src="assets/v2/confirm.webp" alt="" /><img src="assets/v2/board.webp" alt="" /><img src="assets/v2/out.webp" alt="" /><img src="assets/v2/reminder.webp" alt="" /><img src="assets/v2/labs.webp" alt="" /><img src="assets/v2/profile.webp" alt="" />
+      </div>
+    </div>
 
     <section class="group">
       <div>
@@ -113,7 +192,7 @@
       <div class="cs-blocks">
         <p>A queue in an Egyptian clinic runs on two things: a paper ticket, and a voice. You take a number at reception, you sit in a corridor, and the only signal that your turn is close is a person calling a number out loud. So you do not leave. Not for tea, not for the pharmacy, not to move the car. Two hours of sitting, to protect ten minutes of being seen.</p>
         <p>Every queue product I looked at answers the question how long is the wait. None of them answer the question that actually decides whether the patient can stand up: <span class="mark">if I leave now, do I still have my place when I come back?</span> A countdown does not answer that. A rule does.</p>
-        <p>The thing I designed is not the timer. It is the promise under the timer, written on the board where the patient can read it before deciding anything:</p>
+        
 
         <div class="rule">
           <span class="rule-tag">The rule</span>
@@ -122,10 +201,41 @@
           <p>That single sentence decided the whole product. It is why leaving has its own button on the main screen, why the clinic gets one screen with one big button, and why the same sentence has to appear, word for word, everywhere a patient could meet it: the board, the screen for when they are out, and the reception list. <b>A rule that changes wording between screens is not a rule.</b></p>
         </div>
 
-        <p>The honest gap: I found no Egyptian clinic that publishes a promise like this, and no queue product that makes one. Every product I read leaves the missed-turn policy to the clinic and says nothing to the patient. So the rule is mine, it is an assumption about what a clinic will agree to, and it is labelled as one below. If a clinic will not hold a place, the app has nothing to sell.</p>
+        <p class="cq-gap"><b>The honest gap:</b> no Egyptian clinic I found publishes a promise like this, and no queue product makes one. The rule is my assumption about what a clinic will agree to, labelled as one below.</p>
       </div>
     </section>
 
+
+    <section class="group rv" id="flow">
+      <div>
+        <p class="label">The flow</p>
+        <h2 class="h2">Seven taps from the corridor door to a lab reminder</h2>
+      </div>
+      <div class="cs-blocks">
+        <ol class="cq-flow">
+          <li><span class="fn">01</span><b>دخول</b><small>sign in</small></li>
+          <li><span class="fn">02</span><b>نوع الزيارة</b><small>كشف · استشارة</small></li>
+          <li><span class="fn">03</span><b>الدكتور</b><small>pick</small></li>
+          <li><span class="fn">04</span><b>اليوم والميعاد</b><small>day · slot</small></li>
+          <li class="hot"><span class="fn">05</span><b>لوحة الدور</b><small>the promise</small></li>
+          <li><span class="fn">06</span><b>أنا ماشي</b><small>leave</small></li>
+          <li><span class="fn">07</span><b>التحاليل</b><small>after the visit</small></li>
+        </ol>
+
+        <div class="cq-ba">
+          <div>
+            <span class="tag">Before</span>
+            <b lang="ar" dir="rtl">تقعد ساعتين في الطرقة</b>
+            <p>Two hours of sitting to protect ten minutes of being seen, because a voice calling a number is the only signal there is.</p>
+          </div>
+          <div class="now">
+            <span class="tag">After</span>
+            <b lang="ar" dir="rtl">تخرج وترجع في وقتها</b>
+            <p>The number stays hers, the phone says how many are left and the hour to be back, and the rule is printed where she can read it first.</p>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="group">
       <div>
         <p class="label">The evidence</p>
@@ -215,24 +325,33 @@
         <h2 class="h2">The screens, and the promise on each of them</h2>
       </div>
       <div class="cs-blocks">
-        <p>Nine patient screens and one reception screen, all wired: every exit leads to a screen that exists, and the queue rule reads the same on every one of them. The prototype is the proof, so try it rather than read it.</p>
+        <p>Twenty-two patient screens and one reception screen, all wired: every exit leads to a screen that exists, and the queue rule reads the same on every one of them. The prototype is the proof, so try it rather than read it.</p>
       </div>
 
       <div class="cs-try">
         <div class="cs-try-text">
           <span class="cs-try-kicker">The prototype</span>
-          <p class="cs-try-line">Nine patient screens and the reception screen, tappable. Arabic, no download.</p>
+          <p class="cs-try-line">Twenty-two patient screens and the reception screen, tappable. Arabic, no download.</p>
         </div>
-        <a class="cs-try-btn" href="app/" target="_blank" rel="noreferrer"><span class="ar" lang="ar" dir="rtl">جرّبه</span> <span aria-hidden="true">→</span></a>
+        <a class="cs-try-btn" href="app/v2/" target="_blank" rel="noreferrer"><span class="ar" lang="ar" dir="rtl">جرّبه</span> <span aria-hidden="true">→</span></a>
       </div>
 
+
+      <div class="cq-grid6">
+        <figure><img src="assets/v2/vtype.webp" alt="Choosing the kind of visit: كشف, استشارة, or a repeat visit, each with its price and length." /><figcaption><b>نوع الزيارة.</b> First visit, consultation, or repeat, with the price before she commits.</figcaption></figure>
+        <figure><img src="assets/v2/day.webp" alt="Choosing the day and an empty slot, with booked slots greyed out." /><figcaption><b>اليوم والميعاد.</b> Only the slots that are actually empty, in one screen.</figcaption></figure>
+        <figure><img src="assets/v2/confirm.webp" alt="The booking confirmation: visit type, doctor, day, time, clinic and price, with one button to confirm." /><figcaption><b>التأكيد.</b> Type, doctor, day, time, clinic, price. Nothing hidden until after she pays.</figcaption></figure>
+        <figure><img src="assets/v2/labs.webp" alt="The medical file with a drop zone for lab results, X-rays and prescriptions." /><figcaption><b>رفع التحاليل.</b> Labs, X-rays and prescriptions land in her file, not in a WhatsApp chat.</figcaption></figure>
+        <figure><img src="assets/v2/reminder.webp" alt="The post-visit reminder: a notification telling her to do the lab test she was asked to do." /><figcaption><b>الإشعار بعد الزيارة.</b> The visit is not over when she leaves; the test she was asked for comes back as a reminder.</figcaption></figure>
+        <figure><img src="assets/v2/profile.webp" alt="The account and settings screen with her number, her file and her visits." /><figcaption><b>حسابي.</b> One number, one file, every visit and every result in the same place.</figcaption></figure>
+      </div>
       <div class="cs-duo">
         <figure class="cs-fig">
           <div class="phone"><img src="assets/s1.webp" width="780" height="1688" alt="The queue board: the clinic name, the ticket 17, three numbers ahead and about twenty-four minutes, five dots showing position, and the promise that the place is held while the patient is out, with the two buttons to leave or stay." /></div>
           <figcaption class="cs-cap"><span class="n">01</span> · <b>The board.</b> One number, one line, two buttons. The promise sits under both of them, before she decides anything.</figcaption>
         </figure>
         <figure class="cs-fig">
-          <div class="phone"><img src="assets/out.webp" width="780" height="1688" alt="The screen for a patient who has left the clinic: the hour to be back, the walk time, and two lines restating that the place is held and what happens after ten minutes, with a button to say she is on her way back." /></div>
+          <div class="phone"><img src="assets/cq-out.webp" width="780" height="1688" alt="The screen for a patient who has left the clinic: the hour to be back, the walk time, and two lines restating that the place is held and what happens after ten minutes, with a button to say she is on her way back." /></div>
           <figcaption class="cs-cap"><span class="n">02</span> · <b>Out of the clinic.</b> The hour to be back, not the minutes left. The rule is restated in the same words as the board, and the way back in is one button.</figcaption>
         </figure>
       </div>
@@ -254,7 +373,7 @@
       </figure>
 
       <figure class="cs-hero-shot" style="margin-top:8px">
-        <img src="assets/identity.webp" width="1600" height="2000" alt="The CLINIQ identity: the ticket mark, the lockups, the palette of navy, cool paper, signal green and alert red, and the app icon." />
+        <img src="assets/cq-identity.webp" width="1600" height="2000" alt="The CLINIQ identity: the ticket mark, the lockups, the palette of navy, cool paper, signal green and alert red, and the app icon." />
         <figcaption class="cs-cap"><span class="n">10</span> · <b>The mark.</b> A queue ticket with its perforation, holding the number. It is the one object everyone in the corridor is already looking at.</figcaption>
       </figure>
     </section>
@@ -352,6 +471,17 @@
       </div>
     </section>
 
+    <section class="hire hire--dark" id="hire" aria-labelledby="hireTitle">
+      <p class="hire-kicker"><span class="hire-token" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M2 5.5h12v1.9a1.6 1.6 0 0 0 0 3.1v1.9H2v-1.9a1.6 1.6 0 0 0 0-3.1z"/><path d="M6.4 6.3v1M6.4 8.8v1"/></svg></span><span lang="ar" dir="rtl">اطلب شغل</span> <span aria-hidden="true">·</span> Hire me</p>
+      <h2 class="hire-title" id="hireTitle" lang="ar" dir="rtl">عندك شغل؟ ابعتلي.</h2>
+      <p class="hire-en">Reels, story videos, short ads, or app screens. Tell me the idea and I will tell you how I would make it.</p>
+      <div class="hire-actions">
+        <a class="hire-btn hire-btn-wa" href="https://wa.me/201224946943?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B%20%D8%A8%D8%A7%D8%B3%D9%86%D8%AA%D8%8C%20%D8%B4%D9%81%D8%AA%20%D8%B4%D8%BA%D9%84%D9%83%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%D8%A9%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B4%D8%BA%D9%84." target="_blank" rel="noreferrer"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M12 2.2a9.7 9.7 0 0 0-8.3 14.7L2.2 21.8l5-1.4A9.7 9.7 0 1 0 12 2.2zm0 1.8a7.9 7.9 0 1 1-4 14.7l-.4-.2-2.7.7.7-2.6-.2-.4A7.9 7.9 0 0 1 12 4zm-3.1 3.7c-.2 0-.5.1-.7.4-.3.3-.8.9-.8 1.9s.7 2 .8 2.2c.1.1 1.4 2.3 3.5 3.1 1.7.7 2.1.6 2.5.5.4 0 1.3-.5 1.5-1.1.2-.5.2-1 .1-1.1l-.5-.3-1.4-.7c-.2-.1-.4-.1-.5.1l-.6.8c-.1.2-.3.2-.5.1-.2-.1-.9-.3-1.7-1a6 6 0 0 1-1.1-1.4c-.1-.2 0-.3.1-.4l.4-.5c.1-.2.1-.3 0-.5l-.6-1.4c-.1-.3-.2-.3-.3-.3z"/></svg><span class="hire-btn-ar" lang="ar" dir="rtl">اطلب شغل</span><span class="hire-btn-en">WhatsApp</span></a>
+        <a class="hire-btn hire-btn-mail" href="mailto:ssayedbassant@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B4%D8%BA%D9%84%20%D9%85%D9%86%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M3.2 6.6 12 12.7l8.8-6.1"/></svg><span class="hire-btn-ar" lang="ar" dir="rtl">إيميل</span><span class="hire-btn-en">Email</span></a>
+      </div>
+      <p class="hire-foot"><a href="mailto:ssayedbassant@gmail.com">ssayedbassant@gmail.com</a> · <a href="https://wa.me/201224946943" target="_blank" rel="noreferrer">+20 122 494 6943</a></p>
+    </section>
+
     <p class="closing">Bassant Sayed · CLINIQ · 2026. Screens captured from the live prototype, 26 December 2026. The case study is text and images; the prototype is the product.</p>
   </main>
 </div>
@@ -392,6 +522,14 @@
     figure.style.transitionDelay = Math.min(step, 5) * 90 + 'ms';
     observer.observe(figure);
   });
+})();
+</script>
+<script>
+(function(){
+  var els=document.querySelectorAll('.cq-rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in');});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px',threshold:.08});
+  els.forEach(function(e){io.observe(e);});
 })();
 </script>
 </body>
