@@ -1,0 +1,145 @@
+/* "Hire me" band · shared by every page of the portfolio ------------ */
+.hire {
+  margin: 6px 0 0;
+  border: 1px solid rgba(43, 35, 32, 0.10);
+  border-radius: 26px;
+  background: linear-gradient(176deg, #F7F0E7 0%, #EFE4D7 100%);
+  padding: 36px 34px 32px;
+  position: relative;
+  overflow: hidden;
+}
+.hire::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgba(46, 107, 121, 0.38) 0 6px, transparent 6px 15px);
+}
+.hire-kicker {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6B5849;
+}
+.hire-token {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 20px;
+  border-radius: 5px;
+  background: #2E6B79;
+  color: #F7F0E7;
+  flex: none;
+}
+.hire-token svg { display: block; }
+.hire-title {
+  margin: 14px 0 0;
+  font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", serif;
+  font-weight: 500;
+  font-size: clamp(25px, 3vw, 33px);
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: #2B2320;
+  max-width: 22em;
+  text-align: left;
+}
+.hire-en {
+  margin: 8px 0 0;
+  font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 25px;
+  color: #6B5849;
+  max-width: 34em;
+}
+.hire-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hire-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1;
+  transition: transform 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+.hire-btn-ar {
+  font-family: "Noto Naskh Arabic", "Noto Sans Arabic", "Geeza Pro", serif;
+  font-size: 15.5px;
+}
+.hire-btn-en {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.hire-btn-wa {
+  background: #2E6B79;
+  color: #FBF5EC;
+  box-shadow: 0 2px 10px rgba(46, 107, 121, 0.22);
+}
+.hire-btn-wa:hover {
+  background: #245A66;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(46, 107, 121, 0.26);
+}
+.hire-btn-mail {
+  background: transparent;
+  color: #2B2320;
+  border: 1px solid rgba(43, 35, 32, 0.22);
+}
+.hire-btn-mail:hover {
+  background: rgba(255, 255, 255, 0.55);
+  transform: translateY(-1px);
+}
+.hire-foot {
+  margin: 18px 0 0;
+  font-family: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  line-height: 20px;
+  color: #8A6F5E;
+}
+.hire-foot a {
+  color: #2E6B79;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(46, 107, 121, 0.28);
+}
+@media (max-width: 560px) {
+  .hire { padding: 28px 22px 26px; border-radius: 22px; }
+  .hire-btn { width: 100%; justify-content: center; }
+}
+
+/* dark variant, for the CLINIQ case study --------------------------- */
+.hire--dark {
+  background: linear-gradient(176deg, #131E30 0%, #0E1726 100%);
+  border-color: rgba(255, 255, 255, 0.10);
+}
+.hire--dark::before {
+  background: repeating-linear-gradient(90deg, rgba(47, 191, 113, 0.45) 0 6px, transparent 6px 15px);
+}
+.hire--dark .hire-kicker { color: rgba(255, 255, 255, 0.62); }
+.hire--dark .hire-token { background: #2FBF71; color: #0B1220; }
+.hire--dark .hire-title { color: #FFFFFF; }
+.hire--dark .hire-en { color: rgba(255, 255, 255, 0.66); }
+.hire--dark .hire-btn-wa {
+  background: #2FBF71;
+  color: #0B1220;
+  box-shadow: 0 2px 12px rgba(47, 191, 113, 0.25);
+}
+.hire--dark .hire-btn-wa:hover { background: #28A862; }
+.hire--dark .hire-btn-mail { color: #FFFFFF; border-color: rgba(255, 255, 255, 0.24); }
+.hire--dark .hire-btn-mail:hover { background: rgba(255, 255, 255, 0.08); }
+.hire--dark .hire-foot { color: rgba(255, 255, 255, 0.50); }
+.hire--dark .hire-foot a { color: #7FE0A9; border-bottom-color: rgba(127, 224, 169, 0.35); }
