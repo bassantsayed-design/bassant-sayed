@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>CLINIQ · جرّب الشاشات</title>
+<meta name="theme-color" content="#0E1726" />
+<style>
+@font-face{font-family:"PlexAr";src:url("../assets/fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"PlexAr";src:url("../assets/fonts/cliniq-plex-semibold.ttf") format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:"PlexMono";src:url("../assets/fonts/IBMPlexMono-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+:root{--ink:#0E1726;--paper:#F5F7F8;--signal:#2FBF71;--red:#D9463F;--hair:#E4E8EC;--muted:#68717D}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{background:#0B1220;font-family:"PlexAr",system-ui,sans-serif;color:var(--ink);display:flex;justify-content:center;align-items:stretch}
+#app{position:relative;width:100%;max-width:430px;min-height:100vh;background:var(--paper);overflow:hidden;display:flex;flex-direction:column}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;padding:0 22px 22px;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--paper)}
+.screen.on{display:flex;animation:in .28s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.screen.dark{background:var(--ink);color:#fff}
+.status{display:flex;justify-content:space-between;align-items:center;height:44px;font-family:"PlexMono",monospace;font-size:12px;color:var(--muted);flex:none}
+.screen.dark .status{color:#8FA0B2}
+.status .right{display:flex;align-items:center;gap:6px}
+.status i{width:18px;height:9px;border:1.5px solid currentColor;border-radius:2px;display:block;opacity:.7}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-top:6px}
+.hd .t{font-weight:600;font-size:17px}
+.hd .s{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:2px}
+.screen.dark .hd .s{color:#8FA0B2}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 11px;border-radius:999px;font-size:12px;font-weight:500;background:#E9EDF0;color:var(--muted);white-space:nowrap}
+.chip.g{background:rgba(47,191,113,.14);color:#128a4c}
+.chip.r{background:rgba(217,70,63,.12);color:#a8342e}
+.tk{position:relative;width:34px;height:23px;flex:none}
+.tk svg{width:100%;height:100%;display:block}
+.tk .line{position:absolute;left:58%;top:20%;height:60%;border-left:1.5px dashed var(--ink)}
+.tk .n{position:absolute;right:0;top:0;width:42%;height:100%;display:flex;align-items:center;justify-content:center;font-family:"PlexMono",monospace;font-weight:600;font-size:10.5px;color:var(--signal)}
+.btn{display:flex;align-items:center;justify-content:center;height:52px;border-radius:14px;font-family:inherit;font-size:16px;font-weight:600;border:0;cursor:pointer;width:100%}
+.btn-p{background:var(--ink);color:#fff}
+.btn-g{background:var(--signal);color:#06231A}
+.btn-o{background:transparent;color:#fff;border:1.5px solid #35455A}
+.btn-l{background:#fff;color:var(--ink);border:1.5px solid var(--hair)}
+.pad{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:8px}
+.lbl{font-size:13px;color:var(--muted)}
+.screen.dark .lbl{color:#8FA0B2}
+.big{font-family:"PlexMono",monospace;font-weight:600;font-size:104px;line-height:.92;color:var(--signal);letter-spacing:-.03em}
+.lead{font-size:19px;font-weight:600;margin-top:12px}
+.sub{font-size:13px;color:var(--muted);margin-top:8px;font-family:"PlexMono",monospace}
+.screen.dark .sub{color:#8FA0B2}
+.thread{display:flex;align-items:center;gap:9px;margin-top:20px}
+.thread i{width:11px;height:11px;border-radius:50%;background:#2C3948;display:block}
+.thread i.on{background:var(--signal);box-shadow:0 0 0 6px rgba(47,191,113,.16)}
+.promise{border:1px solid #2C3948;border-radius:20px;padding:16px;margin-bottom:14px}
+.promise h4{font-size:15px;font-weight:600;margin-bottom:6px}
+.promise p{font-size:13px;line-height:1.75;color:#B9C6D4}
+.row2{display:flex;gap:10px;margin-top:14px}
+.row2 .btn{flex:1;height:48px;font-size:14.5px}
+.mini{text-align:center;font-size:11.5px;color:#7C8CA0;margin-bottom:12px}
+.card{background:#fff;border:1px solid var(--hair);border-radius:18px;padding:18px}
+.card .k{font-size:12px;color:var(--muted)}
+.card .v{font-size:15px;font-weight:600;margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--hair)}
+.row:last-child{border-bottom:0}
+.row .l{font-size:12.5px;color:var(--muted)}
+.row .d{font-size:14.5px;font-weight:600;text-align:left}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:right;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:15px 16px;margin-top:10px;font-family:inherit;cursor:pointer}
+.opt b{font-size:15px;font-weight:600;display:block}
+.opt span{font-size:12px;color:var(--muted)}
+.opt.sel{border:1.5px solid var(--ink);background:#FBFCFD}
+.opt .chev{color:var(--muted);font-size:20px;line-height:1}
+.note{font-size:12px;color:var(--muted);line-height:1.75;text-align:center;margin-top:14px}
+.foot{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.6;margin-top:auto;padding-top:14px}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:#0E1726;color:#fff;font-size:13.5px;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;max-width:340px;text-align:center;z-index:50}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:8px 0 0}
+.switch{font-family:inherit;font-size:11.5px;color:#8FA0B2;background:transparent;border:1px solid #2C3948;border-radius:999px;padding:6px 11px;cursor:pointer}
+.screen:not(.dark) .switch{color:var(--muted);border-color:var(--hair)}
+/* reception */
+#reception{padding:0;background:#EDF1F4;color:var(--ink)}
+#reception .rwrap{padding:14px 18px;display:flex;flex-direction:column;height:100%;gap:10px}
+#reception .rtop{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--hair);padding-bottom:10px}
+#reception .rtop .n{font-weight:600;font-size:15px}
+#reception .rtop .m{font-family:"PlexMono",monospace;font-size:11px;color:var(--muted)}
+#reception .rbody{display:flex;flex-direction:column;gap:8px;flex:1;min-height:0}
+#reception .rside{display:flex;flex-direction:column;gap:8px}
+#reception .ractrow{display:flex;gap:8px}
+#reception .rlist{flex:1;min-height:0;background:#fff;border:1px solid var(--hair);border-radius:14px;overflow-y:auto}
+#reception .rrow{display:grid;grid-template-columns:36px 1fr 66px;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--hair);font-size:12.5px}
+#reception .rrow .num{font-family:"PlexMono",monospace;font-weight:600;font-size:16px}
+#reception .rrow .nm i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);margin-top:1px}
+#reception .rrow.now{background:rgba(47,191,113,.10)}
+#reception .call{background:var(--signal);color:#06231A;border-radius:14px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:600;font-size:17px;border:0;font-family:inherit;cursor:pointer;box-shadow:0 4px 0 #1E9B58}
+#reception .call span{font-size:11px;font-weight:400;opacity:.8;margin-top:3px}
+#reception .next{background:#fff;border:1px solid var(--hair);border-radius:12px;padding:10px 12px;font-size:11.5px;color:var(--muted)}
+#reception .next b{display:block;font-size:14px;margin-top:3px;color:var(--ink)}
+#reception .next em{display:block;font-style:normal;font-size:11px;color:var(--muted);margin-top:2px}
+#reception .act{background:#fff;border:1px solid var(--hair);border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-family:inherit;cursor:pointer;text-align:right;flex:1;gap:8px}
+#reception .act b{font-weight:600}
+#reception .act.late{border-color:rgba(217,70,63,.4)}
+#reception .hint{font-size:10px;color:var(--muted);text-align:center;line-height:1.5}
+@media(min-width:820px){#app{max-width:430px;margin:0 auto;box-shadow:0 0 60px rgba(0,0,0,.45);min-height:100vh}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- 1. board -->
+  <section class="screen dark on" id="board">
+    <div class="status"><span>7:43</span><span class="right"><span>5G</span><i></i></span></div>
+    <div class="topbar"><button class="switch" data-go="reception">شاشة الاستقبال ←</button></div>
+    <div class="hd">
+      <div style="display:flex;align-items:center;gap:11px">
+        <div class="tk"><svg viewBox="0 0 120 80"><rect x="2" y="8" width="116" height="64" rx="16" fill="#fff"/></svg><span class="n" style="width:100%">17</span></div>
+        <div><div class="t">عيادة د. سارة عادل</div><div class="s">باطنة · المحلة الكبرى · النهاردة</div></div>
+      </div>
+      <span class="chip g" style="background:rgba(47,191,113,.16);color:#5FE39D">شغالة</span>
+    </div>
+    <div class="pad">
+      <div class="lbl">دورك</div>
+      <div class="big">17</div>
+      <div class="thread"><i></i><i></i><i></i><i class="on"></i></div>
+      <div class="lead" id="ahead">فاضلك 3 · حوالي 24 دقيقة</div>
+      <div class="sub">آخر تحديث 7:42 م</div>
+    </div>
+    <div class="promise">
+      <h4>تقدر تسيب العيادة وترجع</h4>
+      <p>دورك محفوظ وإنت برّه. لو فوّت التنبيه أكتر من 10 دقايق، ترجع بعد 3 أرقام. هنبعتلك قبلها بعشر دقايق، وحسب طريقك تتحرك 8:05.</p>
+      <div class="row2"><button class="btn btn-g" data-go="out">أنا ماشي</button><button class="btn btn-o" id="stay">هفضل هنا</button></div>
+    </div>
+    <div class="mini">العيادة بتحترم وقتك · سجل الالتزام</div>
+  </section>
+
+  <!-- 2. out of the clinic -->
+  <section class="screen" id="out">
+    <div class="status"><span>7:47</span><span class="right"><span>5G</span><i></i></span></div>
+    <div class="hd"><div><div class="t">إنت برّه العيادة</div><div class="s">مكانك محفوظ · بنراقب الطابور عنك</div></div><span class="chip g">محفوظ</span></div>
+    <div class="pad">
+      <div class="lbl">ترجع العيادة الساعة</div>
+      <div class="big" style="font-size:74px">8:05</div>
+      <div class="lead">الطريق 12 دقيقة</div>
+      <div class="sub">هنبعتلك تنبيه قبل دورك بعشر دقايق</div>
+    </div>
+    <div class="card" style="margin-bottom:12px">
+      <div class="row"><div class="l">دورك</div><div class="d">17 · فاضلك 3</div></div>
+      <div class="row"><div class="l">لو فوّت التنبيه أكتر من 10 دقايق</div><div class="d">ترجع بعد 3 أرقام</div></div>
+    </div>
+    <button class="btn btn-p" data-go="checkin">أنا راجع</button>
+    <div class="note">لو حصل حاجة، من هنا ترجع للوحة.</div>
+  </section>
+
+  <!-- 3. check in on return -->
+  <section class="screen" id="checkin">
+    <div class="status"><span>8:04</span><span class="right"><span>5G</span><i></i></span></div>
+    <div class="hd"><div><div class="t">سجّل رجوعك</div><div class="s">امسح الكود اللي على باب العيادة، أو دوس تحت.</div></div></div>
+    <div class="pad">
+      <div style="width:132px;height:132px;border:2px solid var(--ink);border-radius:16px;display:flex;align-items:center;justify-content:center;font-family:PlexMono;font-size:11px;color:var(--muted);text-align:center;line-height:1.5;background:#fff">كاميرا<br>وجّه الموبايل<br>ناحية الكود</div>
+      <div class="lead" style="margin-top:18px">دورك 17 · فاضلك 1</div>
+      <div class="sub" style="color:var(--muted)">اتسجلت 7:42 م</div>
+    </div>
+    <button class="btn btn-p" data-go="boardBack">تمام، أنا في العيادة</button>
+  </section>
+
+  <!-- 4. doctor late -->
+  <section class="screen" id="late">
+    <div class="status"><span>8:02</span><span class="right"><span>5G</span><i></i></span></div>
+    <div class="hd"><div><div class="t" style="color:var(--red);font-size:20px">الدكتور اتأخر 25 دقيقة</div><div class="s">السبب: حالة طارئة في الكشف. اللي قبلك لسه جوّه.</div></div></div>
+    <div class="card" style="margin-top:16px">
+      <div class="k">وقتك الجديد</div>
+      <div style="font-family:PlexMono;font-weight:600;font-size:38px;margin-top:6px">8:15 م</div>
+      <div class="s" style="margin-top:6px">دورك زي ما هو، وسعر الكشف زي ما هو. مفيش حاجة اتغيرت عليك.</div>
+    </div>
+    <button class="opt sel" data-go="waited"><div><b>هستنى</b><span>هنبعتلك لو اتغير حاجة تانية</span></div><span class="chev">‹</span></button>
+    <button class="opt" data-go="switch"><div><b>حوّلني لدكتور تاني</b><span>د. عمر فؤاد · فاضي 8:30</span></div><span class="chev">‹</span></button>
+    <button class="opt" data-go="cancel"><div><b>ألغي وأرجع بدور أول</b><span>من غير أي خسارة</span></div><span class="chev">‹</span></button>
+    <div class="note">التأخير مش غلطتك، ومش هيتحسب عليك.</div>
+  </section>
+
+  <!-- 5. waited -->
+  <section class="screen" id="waited">
+    <div class="status"><span>8:03</span><span class="right"><span>5G</span><i></i></span></div>
+    <div class="pad">
+      <div class="chip g" style="height:34px;padding:0 14px">تمام</div>
+      <div class="lead" style="font-size:22px">قاعدين، وهنكلمك</div>
+      <div class="sub" style="color:var(--muted);max-width:280px;line-height:1.8">دورك 17 لسه زي ما هو. لو التأخير زاد، هتوصلك رسالة قبلها.</div>
+    </div>
+    <button class="btn btn-p" data-go="boardBack">رجوع للوحة</button>
+  </section>
+
+  <!-- 6. switched -->
+  <section class="screen" id="switch">
+    <div class="status"><span>8:03</span><span class="right"><span>5G</span><i></i></span></div>
+    <div class="hd"><div><div class="t">تحويل لد. عمر فؤاد</div><div class="s">نفس العيادة · 8:30 م · نفس سعر الكشف</div></div></div>
+    <div class="pad">
+      <div class="lbl">دورك مع د. عمر</div>
+      <div class="big" style="font-size:74px">04</div>
+      <div class="lead">مستني من 8:20</div>
+    </div>
+    <button class="btn btn-g" data-go="boardBack">تمام</button>
+  </section>
+
+  <!-- 7. cancel -->
+  <section class="screen" id="cancel">
+    <div class="status"><span>8:03</span><span class="right"><span>5G</span><i></i></span></div>
+    <div class="hd"><div><div class="t">اتلغى النهاردة</div><div class="s">من غير خسارة، ومفيش حاجة هتتحسب عليك.</div></div></div>
+    <div class="card" style="margin-top:16px">
+      <div class="row"><div class="l">الزيارة الجاية</div><div class="d">إعادة مجانية لحد 10 يناير</div></div>
+      <div class="row"><div class="l">السعر</div><div class="d">0 جنيه</div></div>
+      <div class="row"><div class="l">فاضلك</div><div class="d">15 يوم</div></div>
+    </div>
+    <button class="btn btn-p" style="margin-top:14px" data-go="follow">شوف كارت الإعادة</button>
+    <button class="btn btn-l" style="margin-top:10px" data-go="boardBack">رجوع للوحة</button>
+  </section>
+
+  <!-- 8. follow-up -->
+  <section class="screen" id="follow">
+    <div class="status"><span>9:05</span><span class="right"><span>5G</span><i></i></span></div>
+    <div class="hd"><div><div class="t" style="font-size:22px">إعادتك مجانية لحد 10 يناير</div><div class="s">الكشف خلص. دي حاجة تفضل معاك، مش ملاحظة على الروشتة.</div></div></div>
+    <div class="card" style="margin-top:16px">
+      <div class="row"><div class="l">نوع الزيارة الجاية</div><div class="d">استشارة</div></div>
+      <div class="row"><div class="l">السعر</div><div class="d">0 جنيه</div></div>
+      <div class="row"><div class="l">تجيل إيه</div><div class="d">نتيجة التحليل</div></div>
+      <div class="row"><div class="l">الدكتور</div><div class="d">د. سارة عادل</div></div>
+    </div>
+    <button class="btn btn-p" style="margin-top:14px" data-go="booked">احجز الاستشارة</button>
+    <button class="btn btn-l" style="margin-top:10px" id="remind">ذكّرني قبلها بيوم</button>
+    <div class="note">لو جيت بشكوى جديدة، أو لدكتور تاني، دي زيارة بكشف مش استشارة.</div>
+  </section>
+
+  <!-- 9. booked -->
+  <section class="screen" id="booked">
+    <div class="status"><span>9:06</span><span class="right"><span>5G</span><i></i></span></div>
+    <div class="pad">
+      <div class="chip g" style="height:34px;padding:0 14px">اتحجز</div>
+      <div class="lead" style="font-size:22px">الاستشارة محجوزة</div>
+      <div class="sub" style="color:var(--muted);max-width:290px;line-height:1.8">هتوصلك رسالة باليوم والساعة، وتنبيه قبلها بيوم. السعر 0 جنيه.</div>
+    </div>
+    <button class="btn btn-p" data-go="boardBack">رجوع للوحة</button>
+  </section>
+
+  <!-- reception -->
+  <section class="screen" id="reception">
+    <div class="rwrap">
+      <div class="rtop">
+        <div class="n">عيادة د. سارة عادل <span style="color:#68717D;font-weight:400;font-size:12px">· النهاردة</span></div>
+        <div style="display:flex;align-items:center;gap:10px"><span class="m">7:44 م · متصل</span><button class="switch" data-go="board">شاشة المريض ←</button></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <span class="chip" style="background:var(--ink);color:#fff">د. سارة · <span id="qcount">5</span> في الطابور</span>
+        <span class="chip">د. عمر · 4 في الطابور</span>
+      </div>
+      <div class="rbody">
+        <div class="rside">
+          <button class="call" id="callNext">نادي اللي بعده<span>هيبعت التنبيهات لوحده</span></button>
+          <div class="next">اللي بعده<b id="nextName">18 · أحمد فتحي</b><em>إعادة · تحاليل · بعد 4 د</em></div>
+          <div class="ractrow">
+            <button class="act" id="addWalk"><b>إضافة اللي جه</b><span style="font-family:PlexMono;color:#68717D">3 لمسات</span></button>
+            <button class="act late" id="delayBtn"><b>الدكتور اتأخر</b><span style="color:var(--red)">+25 د</span></button>
+          </div>
+          <div class="hint">كل حاجة بتتسجل أوفلاين وبتتزامن لما النت يرجع.</div>
+        </div>
+        <div class="rlist" id="rlist">
+          <div class="rrow now"><div class="num">17</div><div class="nm">منى عبد الرحمن<i>كشف جديد · واتساب</i></div><div><span class="chip g">داخل</span></div></div>
+          <div class="rrow"><div class="num">18</div><div class="nm">أحمد فتحي<i>إعادة · تحاليل</i></div><div><span class="chip">التالي</span></div></div>
+          <div class="rrow"><div class="num">19</div><div class="nm">سلمى حسن<i>كشف جديد · في البيت</i></div><div><span class="chip">ماشي</span></div></div>
+          <div class="rrow"><div class="num">20</div><div class="nm">كريم سمير<i>بدون حجز · استقبال</i></div><div><span class="chip r">متأخر</span></div></div>
+          <div class="rrow"><div class="num">21</div><div class="nm">هدى محمود<i>كشف جديد · SMS</i></div><div><span class="chip">في البيت</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var app=document.getElementById('app');
+  var toastEl=document.getElementById('toast');
+  var t;
+  function toast(msg){
+    toastEl.textContent=msg; toastEl.classList.add('on');
+    clearTimeout(t); t=setTimeout(function(){toastEl.classList.remove('on');},2400);
+  }
+  function show(id){
+    [].forEach.call(document.querySelectorAll('.screen'),function(s){s.classList.remove('on');});
+    var el=document.getElementById(id);
+    if(!el) return;
+    el.classList.add('on');
+    el.scrollTop=0;
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-go]');
+    if(!b) return;
+    var to=b.getAttribute('data-go');
+    if(to==='boardBack'){
+      document.getElementById('ahead').textContent='فاضلك 1 · حوالي 8 دقايق';
+      show('board');
+      toast('رجعت في وقتك · دورك 17');
+      return;
+    }
+    show(to);
+  });
+  var h=(location.hash||'').replace('#','');
+  if(h && document.getElementById(h)) show(h);
+  document.getElementById('stay').addEventListener('click',function(){
+    toast('تمام، هنبعتلك برضه قبل دورك بعشر دقايق');
+  });
+  document.getElementById('remind').addEventListener('click',function(){
+    toast('هنبعتلك تنبيه قبلها بيوم');
+  });
+
+  /* reception */
+  var queue=[{n:18,name:'أحمد فتحي',why:'إعادة · تحاليل'},{n:19,name:'سلمى حسن',why:'كشف جديد · في البيت'},{n:20,name:'كريم سمير',why:'بدون حجز · استقبال'},{n:21,name:'هدى محمود',why:'كشف جديد · SMS'}];
+  var current=17, idx=0;
+  var list=document.getElementById('rlist');
+  function render(){
+    var html='';
+    html+='<div class="rrow now"><div class="num">'+current+'</div><div class="nm">منى عبد الرحمن<i>كشف جديد · واتساب</i></div><div><span class="chip g">داخل</span></div></div>';
+    queue.forEach(function(q,i){
+      var cls = i===0?'التالي':'';
+      var chip = i===0?'<span class="chip">التالي</span>':'<span class="chip">'+(i===1?'ماشي':(i===2?'متأخر':'في البيت'))+'</span>';
+      html+='<div class="rrow"><div class="num">'+q.n+'</div><div class="nm">'+q.name+'<i>'+q.why+'</i></div><div>'+chip+'</div></div>';
+    });
+    list.innerHTML=html;
+    document.getElementById('qcount').textContent=queue.length+1;
+    document.getElementById('nextName').textContent = queue.length? queue[0].n+' · '+queue[0].name : 'مفيش حد';
+  }
+  document.getElementById('callNext').addEventListener('click',function(){
+    if(!queue.length){ toast('الطابور خلص'); return; }
+    var q=queue.shift();
+    current=q.n; idx++;
+    render();
+    toast('ناديت '+q.n+' · '+q.name+' · اتبعتله رسالة');
+  });
+  document.getElementById('addWalk').addEventListener('click',function(){
+    var n=(queue.length? queue[queue.length-1].n : current)+1;
+    queue.push({n:n,name:'زيارة جديدة',why:'بدون حجز · استقبال'});
+    render();
+    toast('اتضاف رقم '+n+' في آخر الطابور');
+  });
+  document.getElementById('delayBtn').addEventListener('click',function(){
+    toast('اتبعت لكل اللي في الطابور: الدكتور اتأخر 25 دقيقة');
+  });
+})();
+</script>
+</body>
+</html>
